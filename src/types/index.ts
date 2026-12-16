@@ -32,3 +32,14 @@ export interface LastFMData {
   tracks?: Track[];
 }
 
+export interface KoitoData {
+  isPlaying: boolean;
+  id?: number;
+  name?: string;
+  artist?: string;
+  albumImageUrl?: string;
+  url?: string;
+  duration?: number;
+  startedAt?: number;
+}
+

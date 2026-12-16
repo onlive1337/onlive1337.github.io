@@ -13,11 +13,11 @@ There is no test suite. Type checking happens via `next build` (tsconfig has `no
 
 ## Architecture
 
-This is a **statically-exported** Next.js 16 / React 19 portfolio site (`output: 'export'` in `next.config.js`), deployed to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`. The custom domain is in `CNAME` (`onswix.uz`).
+This is a **statically-exported** Next.js 16 / React 19 portfolio site (`output: 'export'` in `next.config.js`), deployed to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`. The custom domain is in `CNAME` (`onswix.me`).
 
 ### Critical: there is no server runtime
 
-Because the site is a static export, **all "real-time" data (music, Steam, GitHub) is fetched client-side at runtime from a separate external API**, not from Next.js. That API base URL lives in `src/utils/api.ts` (`API_BASE_URL`, overridable with `NEXT_PUBLIC_API_URL`) and points to a separately-hosted service (`portfolio-api-*.vercel.app`). The Spotify/Steam secrets referenced in the README and in the GitHub Actions `build` env are consumed by **that** external API project, not by this repo — do not assume Next.js API routes or server components fetch them here.
+Because the site is a static export, **all "real-time" data (music, Steam, GitHub) is fetched client-side at runtime from a separate external API**, not from Next.js. That API base URL lives in `src/utils/api.ts` (`API_BASE_URL`, overridable with `NEXT_PUBLIC_API_URL`) and points to a separately-hosted service (`https://api.onswix.me/api`). The Spotify/Steam secrets referenced in the README and in the GitHub Actions `build` env are consumed by **that** external API project, not by this repo — do not assume Next.js API routes or server components fetch them here.
 
 - `src/utils/api.ts` — `fetchFromAPIWithMeta` / `fetchFromAPI`: fetch wrapper with timeout, retries-with-backoff, and content-type validation. All external calls go through this.
 - `src/hooks/use-music.ts`, `src/hooks/use-steam.ts` — SWR hooks polling the external API (`refreshInterval`); they wrap the fetch wrapper and normalize the response shape.

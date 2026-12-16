@@ -1,4 +1,4 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://portfolio-api-taupe-theta.vercel.app/api';
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.onswix.me/api';
 
 const DEFAULT_TIMEOUT = 10000;
 const MAX_RETRIES = 2;
@@ -32,13 +32,15 @@ export async function fetchFromAPIWithMeta<T>(
     const timeoutId = setTimeout(() => controller.abort(), timeout);
 
     try {
+      const headers: HeadersInit = {
+        ...(fetchInit.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...fetchInit.headers,
+      };
+
       const response = await fetch(url, {
         ...fetchInit,
         signal: controller.signal,
-        headers: {
-          'Content-Type': 'application/json',
-          ...fetchInit.headers,
-        },
+        headers,
       });
 
       clearTimeout(timeoutId);

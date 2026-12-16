@@ -20,6 +20,11 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'is*.mzstatic.com',
         pathname: '/**'
+      },
+      {
+        protocol: 'https',
+        hostname: 'music.onswix.me',
+        pathname: '/image/**'
       }
     ]
   },

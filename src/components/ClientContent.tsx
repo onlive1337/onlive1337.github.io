@@ -1,5 +1,4 @@
 "use client";
-import { Suspense } from 'react'
 import dynamic from 'next/dynamic'
 import { ScrollFadeIn } from '@/utils/Animations'
 
@@ -41,21 +40,15 @@ const Experience = dynamic(
 export function ClientContent() {
   return (
     <div className="space-y-16 pb-16">
-      <Suspense>
-        <Technologies />
-      </Suspense>
+      <Technologies />
 
-      <Suspense>
-        <ScrollFadeIn>
-          <Experience />
-        </ScrollFadeIn>
-      </Suspense>
+      <ScrollFadeIn>
+        <Experience />
+      </ScrollFadeIn>
 
-      <Suspense>
-        <ScrollFadeIn>
-          <Portfolio />
-        </ScrollFadeIn>
-      </Suspense>
+      <ScrollFadeIn>
+        <Portfolio />
+      </ScrollFadeIn>
 
       <ScrollFadeIn>
         <section className="py-12">
@@ -64,12 +57,8 @@ export function ClientContent() {
               Live Activity
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <Suspense>
-                <NowPlaying />
-              </Suspense>
-              <Suspense>
-                <Gaming />
-              </Suspense>
+              <NowPlaying />
+              <Gaming />
             </div>
           </div>
         </section>

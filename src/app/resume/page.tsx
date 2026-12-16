@@ -3,7 +3,7 @@ import Resume from '@/components/Resume';
 
 export const metadata: Metadata = {
     title: "Bobur Xamidov - Resume",
-    description: "Front-End Developer Resume",
+    description: "Full Stack Developer Resume",
 };
 
 export default function ResumePage() {

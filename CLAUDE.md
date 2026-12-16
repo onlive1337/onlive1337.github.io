@@ -13,7 +13,7 @@ There is no test suite. Type checking happens via `next build` (tsconfig has `no
 
 ## Architecture
 
-This is a **statically-exported** Next.js 16 / React 19 portfolio site (`output: 'export'` in `next.config.js`), deployed to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`. The custom domain is in `CNAME` (`onswix.me`).
+This is a **statically-exported** Next.js 16 / React 19 portfolio site (`output: 'export'`, `typedRoutes: true`, `reactCompiler: true` in `next.config.ts`), deployed to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`. The custom domain is in `CNAME` and `public/CNAME` (`onswix.me`).
 
 ### Critical: there is no server runtime
 
@@ -24,11 +24,11 @@ Because the site is a static export, **all "real-time" data (music, Steam, GitHu
 
 ### Rendering structure
 
-The page is composed almost entirely of `next/dynamic` imports to control hydration and code-split:
-- `src/app/page.tsx` renders `Navigation` + `Hero` (`ssr: true`) and `ClientContent`.
-- `src/components/ClientContent.tsx` is `"use client"` and lazy-loads the sections (`Technologies`, `Portfolio`, `Socials`, `NowPlaying`, `Gaming`, `Experience`), wrapped in `Suspense` and the fade-in animation helpers from `src/utils/Animations.tsx`.
+The above-the-fold page renders directly while below-the-fold sections are code-split via `next/dynamic`:
+- `src/app/page.tsx` renders `Navigation`, `Hero`, and `ClientContent`.
+- `src/components/ClientContent.tsx` is `"use client"` and lazy-loads the sections (`Technologies`, `Experience`, `Portfolio`, `NowPlaying`, `Gaming`) with fade-in animation helpers from `src/utils/Animations.tsx`.
 - Sections live in `src/components/sections/`; layout chrome in `src/components/layout/`.
-- `/resume` (`src/app/resume/page.tsx` → `src/components/Resume.tsx`) is a separate page that uses `html2pdf.js` for PDF export.
+- `/resume` (`src/app/resume/page.tsx` → `src/components/Resume.tsx`) is a separate page using native `@media print` + `window.print()` for vector PDF export, sharing job/education data from `src/data/profile.ts`.
 
 ### Theming (Material You 3)
 
@@ -44,4 +44,4 @@ Theming is **runtime CSS-variable injection**, not static Tailwind colors:
 - Shared types in `src/types/index.ts`; web-component typings in `src/types/custom-elements.d.ts`.
 - Animations use `framer-motion`.
 
-> Note: `README.md` is outdated in places (says Next.js 13 / React 18 / server components / Discord/Spotify env vars in this repo). Trust the code and this file over the README for stack and data-flow details.
+> Keep this file and `README.md` aligned whenever stack or data-flow changes.

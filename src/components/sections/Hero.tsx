@@ -1,7 +1,6 @@
 "use client"
 import Image from "next/image"
-import { memo, useEffect, useState, useCallback, useRef } from "react"
-import { createPortal } from 'react-dom'
+import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from 'framer-motion'
 import useSWR from 'swr'
 import { InitialFadeIn } from '@/utils/Animations'
@@ -26,7 +25,7 @@ const statusMessages = {
 
 const fetchDiscordStatus = (endpoint: string) => fetchFromAPI<DiscordData>(endpoint);
 
-const Avatar = memo(function Avatar() {
+function Avatar() {
   return (
     <div className="relative h-44 w-44 overflow-hidden rounded-m3-2xl hover:rounded-[52px] active:rounded-m3-xl hover:scale-[1.02] shape-morph ring-4 ring-md-surface-container-highest shadow-xl">
       <Image
@@ -41,31 +40,23 @@ const Avatar = memo(function Avatar() {
       />
     </div>
   );
-});
+}
 
-const StatusTooltip = memo(function StatusTooltip({ 
-  show, 
-  message, 
-  position 
-}: { 
-  show: boolean; 
+function StatusTooltip({
+  show,
+  message,
+}: {
+  show: boolean;
   message: string;
-  position: { x: number; y: number } | null;
 }) {
-  if (!position) return null;
-  
-  return createPortal(
+  return (
     <AnimatePresence>
       {show && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 4 }}
-          className="fixed z-50 pointer-events-none"
-          style={{
-            top: `${position.y + 12}px`,
-            left: position.x - 60, // center-ish alignment
-          }}
+          className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 z-50 pointer-events-none"
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="bg-md-inverse-surface text-md-inverse-on-surface text-xs font-semibold py-1.5 px-3.5 rounded-full shadow-lg whitespace-nowrap tracking-wide">
@@ -73,95 +64,62 @@ const StatusTooltip = memo(function StatusTooltip({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>,
-    document.body
+    </AnimatePresence>
   );
-});
+}
 
-const StatusIndicator = memo(function StatusIndicator({ status }: { status: DiscordData }) {
+function StatusIndicator({ status }: { status: DiscordData }) {
   const [showTooltip, setShowTooltip] = useState(false);
-  const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
-  const indicatorRef = useRef<HTMLDivElement>(null);
-
-  const updatePosition = useCallback(() => {
-    if (indicatorRef.current) {
-      const rect = indicatorRef.current.getBoundingClientRect();
-      const isMobile = window.innerWidth < 768;
-      
-      setPosition({
-        x: isMobile ? (window.innerWidth / 2) : (rect.left + (rect.width / 2)),
-        y: rect.bottom + window.scrollY
-      });
-    }
-  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (showTooltip) {
-        updatePosition();
-      }
-    };
-
     const handleClickOutside = () => {
       setShowTooltip(false);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('click', handleClickOutside);
-
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('click', handleClickOutside);
     };
-  }, [showTooltip, updatePosition]);
-
-  const toggleTooltip = useCallback(() => {
-    updatePosition();
-    setShowTooltip(prev => !prev);
-  }, [updatePosition]);
+  }, []);
 
   return (
-    <>
-      <div 
-        ref={indicatorRef}
-        className={`absolute bottom-1.5 right-1.5 h-8 w-8 rounded-m3-md hover:rounded-m3-sm ${statusColors[status.status]} ring-4 ring-md-background shadow-md cursor-help shape-morph hover:scale-105 active:scale-95`}
-        onClick={(e) => {
-          e.stopPropagation();
-          toggleTooltip();
-        }}
-        onPointerEnter={(e) => {
-          if (e.pointerType === 'mouse') {
-            updatePosition();
-            setShowTooltip(true);
-          }
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse') {
-            setShowTooltip(false);
-          }
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleTooltip();
-          } else if (e.key === 'Escape') {
-            setShowTooltip(false);
-          }
-        }}
-        role="button"
-        tabIndex={0}
-        aria-label={`Discord status: ${status.status}`}
-      />
-      <StatusTooltip 
-        show={showTooltip} 
+    <div
+      className={`absolute bottom-1.5 right-1.5 h-8 w-8 rounded-m3-md hover:rounded-m3-sm ${statusColors[status.status]} ring-4 ring-md-background shadow-md cursor-help shape-morph hover:scale-105 active:scale-95`}
+      onClick={(e) => {
+        e.stopPropagation();
+        setShowTooltip(prev => !prev);
+      }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') {
+          setShowTooltip(true);
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') {
+          setShowTooltip(false);
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setShowTooltip(prev => !prev);
+        } else if (e.key === 'Escape') {
+          setShowTooltip(false);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Discord status: ${status.status}`}
+    >
+      <StatusTooltip
+        show={showTooltip}
         message={statusMessages[status.status]}
-        position={position}
       />
-    </>
+    </div>
   );
-});
+}
 
-const HeroContent = memo(function HeroContent() {
+function HeroContent() {
   return (
     <div className="text-center space-y-5">
       <h1 className="type-display text-md-on-background">
@@ -183,9 +141,9 @@ const HeroContent = memo(function HeroContent() {
       </div>
     </div>
   );
-});
+}
 
-export const Hero = memo(function Hero() {
+export function Hero() {
   const { data, isLoading } = useSWR('discord', fetchDiscordStatus, {
     refreshInterval: 60000,
     dedupingInterval: 30000,
@@ -218,4 +176,4 @@ export const Hero = memo(function Hero() {
       </div>
     </section>
   );
-});
+}

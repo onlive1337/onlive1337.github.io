@@ -2,40 +2,7 @@
 import { memo } from "react";
 import { Briefcase, GraduationCap, Calendar } from "lucide-react";
 import { Ripple } from "@/components/ui/Ripple";
-
-const jobs = [
-    {
-        title: "Customer Tech Support Engineer",
-        company: "Uzum Bank",
-        type: "Full-Time",
-        period: "July 2026 — Present",
-        iconStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
-        badgeStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
-    },
-    {
-        title: "System Administrator",
-        company: "PROWEB",
-        type: "Full-Time",
-        period: "August 2025 — February 2026",
-        iconStyle: "bg-md-primary-container text-md-on-primary-container",
-        badgeStyle: "bg-md-primary-container text-md-on-primary-container",
-    },
-    {
-        title: "Front-End Developer",
-        company: "IT Academy",
-        type: "Part-Time",
-        period: "August 2024 — August 2025",
-        iconStyle: "bg-md-secondary-container text-md-on-secondary-container",
-        badgeStyle: "bg-md-secondary-container text-md-on-secondary-container",
-    },
-];
-
-const education = {
-    title: "Bachelor, Software Engineer",
-    place: "ITPU",
-    period: "September 2025 — 2029",
-    badgeStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
-};
+import { JOBS, EDUCATION } from "@/data/profile";
 
 export const Experience = memo(function Experience() {
     return (
@@ -58,7 +25,7 @@ export const Experience = memo(function Experience() {
                         </div>
 
                         <div className="flex flex-col gap-1">
-                            {jobs.map((job) => (
+                            {JOBS.map((job) => (
                                 <div
                                     key={`${job.company}-${job.title}`}
                                     className="group m3-segmented-item bg-md-surface-container hover:bg-md-surface-container-high p-5 sm:p-6 relative overflow-hidden select-none"
@@ -106,15 +73,15 @@ export const Experience = memo(function Experience() {
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                                 <div className="space-y-1.5">
                                     <h4 className="text-base sm:text-lg type-title text-md-on-surface group-hover:text-md-secondary">
-                                        {education.title}
+                                        {EDUCATION.title}
                                     </h4>
-                                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${education.badgeStyle}`}>
-                                        {education.place}
+                                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${EDUCATION.badgeStyle}`}>
+                                        {EDUCATION.place}
                                     </span>
                                 </div>
                                 <div className="inline-flex items-center gap-1.5 text-xs bg-md-surface-container-highest text-md-on-surface-variant px-3 py-1.5 rounded-full font-medium shrink-0 self-start sm:self-center">
                                     <Calendar className="w-3.5 h-3.5 text-md-secondary" />
-                                    {education.period}
+                                    {EDUCATION.period}
                                 </div>
                             </div>
                         </div>

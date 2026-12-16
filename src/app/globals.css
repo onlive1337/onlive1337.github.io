@@ -150,6 +150,33 @@
   html.dark {
     color-scheme: dark;
     background-color: var(--md-sys-color-background, black);
+    --md-sys-color-background: #141218;
+    --md-sys-color-on-background: #e6e0e9;
+    --md-sys-color-surface: #141218;
+    --md-sys-color-on-surface: #e6e0e9;
+    --md-sys-color-on-surface-variant: #cac4d0;
+    --md-sys-color-surface-variant: #49454f;
+    --md-sys-color-surface-container-lowest: #0f0d13;
+    --md-sys-color-surface-container-low: #1d1b20;
+    --md-sys-color-surface-container: #211f26;
+    --md-sys-color-surface-container-high: #2b2930;
+    --md-sys-color-surface-container-highest: #36343b;
+    --md-sys-color-primary: #d0bcff;
+    --md-sys-color-on-primary: #381e72;
+    --md-sys-color-primary-container: #4f378b;
+    --md-sys-color-on-primary-container: #eaddff;
+    --md-sys-color-secondary: #ccc2dc;
+    --md-sys-color-on-secondary: #332d41;
+    --md-sys-color-secondary-container: #4a4458;
+    --md-sys-color-on-secondary-container: #e8def8;
+    --md-sys-color-tertiary: #efb8c8;
+    --md-sys-color-on-tertiary: #492532;
+    --md-sys-color-tertiary-container: #633b48;
+    --md-sys-color-on-tertiary-container: #ffd8e4;
+    --md-sys-color-outline: #938f99;
+    --md-sys-color-outline-variant: #49454f;
+    --md-sys-color-inverse-surface: #e6e0e9;
+    --md-sys-color-inverse-on-surface: #322f35;
   }
 
   body {
@@ -167,14 +194,6 @@
     border-radius: inherit;
     overflow: hidden;
     pointer-events: none;
-  }
-
-  *, 
-  *::before, 
-  *::after {
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-duration: 500ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html, body {
@@ -219,18 +238,6 @@
   .dark ::-webkit-scrollbar-thumb {
     @apply bg-md-outline-variant/30 hover:bg-md-outline-variant/50;
   }
-}
-
-html.js-loading * {
-  opacity: 0;
-}
-
-:root {
-  --overscroll: #ffffff;
-}
-
-[data-theme="dark"] {
-  --overscroll: #000000;
 }
 
 @layer components {
@@ -401,5 +408,19 @@ html.js-loading * {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

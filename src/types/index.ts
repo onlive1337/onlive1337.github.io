@@ -19,19 +19,6 @@ export interface DiscordData {
   status: "online" | "idle" | "dnd" | "offline";
 }
 
-export interface Track {
-  name: string;
-  artist: string;
-  album: string;
-  albumImageUrl: string;
-  url: string;
-  isNowPlaying?: boolean;
-}
-
-export interface LastFMData {
-  tracks?: Track[];
-}
-
 export interface KoitoData {
   isPlaying: boolean;
   id?: number;
@@ -42,4 +29,3 @@ export interface KoitoData {
   duration?: number;
   startedAt?: number;
 }
-

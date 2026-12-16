@@ -1,6 +1,5 @@
 "use client"
 import { memo } from "react";
-import Link from "next/link";
 import useSWR from "swr";
 import { Star, BookOpen, ArrowUpRight } from "lucide-react";
 import { fetchFromAPIWithMeta } from "@/utils/api";
@@ -60,7 +59,7 @@ export const Portfolio = memo(function Portfolio() {
         ) : (
           <div className="flex flex-col gap-1">
             {repos.map((repo) => (
-              <Link
+              <a
                 key={repo.name}
                 href={repo.html_url}
                 target="_blank"
@@ -114,7 +113,7 @@ export const Portfolio = memo(function Portfolio() {
                     ))}
                   </div>
                 )}
-              </Link>
+              </a>
             ))}
           </div>
         )}

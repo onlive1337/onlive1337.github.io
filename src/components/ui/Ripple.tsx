@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, type CSSProperties } from 'react';
 
+let rippleLoaded = false;
+
 export function Ripple({
   disabled = false,
   color,
@@ -9,7 +11,10 @@ export function Ripple({
   color?: string;
 }) {
   useEffect(() => {
-    import('@material/web/ripple/ripple.js');
+    if (!rippleLoaded) {
+      rippleLoaded = true;
+      void import('@material/web/ripple/ripple.js');
+    }
   }, []);
 
   const style = color
@@ -19,6 +24,5 @@ export function Ripple({
       } as CSSProperties)
     : undefined;
 
-  // @ts-expect-error — md-ripple is a custom element typed in custom-elements.d.ts
   return <md-ripple aria-hidden="true" style={style} {...(disabled ? { disabled: true } : {})} />;
 }

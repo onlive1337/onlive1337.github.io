@@ -1,18 +1,6 @@
-import dynamic from 'next/dynamic'
-
-const Navigation = dynamic(
-  () => import('@/components/layout/Navigation').then(mod => mod.Navigation),
-  { ssr: true }
-);
-
-const Hero = dynamic(
-  () => import('@/components/sections/Hero').then(mod => mod.Hero),
-  { ssr: true }
-);
-
-const ClientContent = dynamic(
-  () => import('@/components/ClientContent').then(mod => mod.ClientContent)
-);
+import { Navigation } from '@/components/layout/Navigation';
+import { Hero } from '@/components/sections/Hero';
+import { ClientContent } from '@/components/ClientContent';
 
 export default function Home() {
   return (

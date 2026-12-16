@@ -8,10 +8,10 @@ import { ThemeToggle } from './ThemeToggle'
 import { Ripple } from "@/components/ui/Ripple"
 
 const navigation = [
-  { name: "About Me", href: "/#about", hash: "#about", icon: User },
-  { name: "Technologies", href: "/#technologies", hash: "#technologies", icon: Cpu },
-  { name: "Experience", href: "/#experience", hash: "#experience", icon: Briefcase },
-  { name: "Portfolio", href: "/#portfolio", hash: "#portfolio", icon: FolderGit2 },
+  { name: "About Me", href: { pathname: "/", hash: "about" }, hash: "#about", icon: User },
+  { name: "Technologies", href: { pathname: "/", hash: "technologies" }, hash: "#technologies", icon: Cpu },
+  { name: "Experience", href: { pathname: "/", hash: "experience" }, hash: "#experience", icon: Briefcase },
+  { name: "Portfolio", href: { pathname: "/", hash: "portfolio" }, hash: "#portfolio", icon: FolderGit2 },
   { name: "Resume", href: "/resume", hash: "/resume", icon: FileText },
 ] as const;
 

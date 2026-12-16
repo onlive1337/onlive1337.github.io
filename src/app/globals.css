@@ -424,3 +424,66 @@
     print-color-adjust: exact;
   }
 }
+
+/* Native <dialog> top-layer entry/exit animations + scroll containment */
+dialog.m3-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-emphasized);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.m3-dialog {
+    transform: scale(0.94) translateY(8px);
+  }
+}
+
+dialog.m3-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.m3-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-emphasized);
+  transition-behavior: allow-discrete;
+}
+
+dialog.m3-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+
+    @starting-style {
+      transform: scale(0.94) translateY(8px);
+    }
+  }
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--md-sys-color-scrim, #000000) 55%, transparent);
+    backdrop-filter: blur(4px);
+
+    @starting-style {
+      background-color: transparent;
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.m3-dialog,
+  dialog.m3-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}

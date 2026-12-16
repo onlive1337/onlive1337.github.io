@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Music, Volume2, ArrowUpRight } from 'lucide-react';
 import { useMusic } from '@/hooks/use-music';
 import { Ripple } from "@/components/ui/Ripple";
+import { MusicLinksDialog } from "@/components/ui/MusicLinksDialog";
 
 const coverCache = new Map<string, string>();
 
@@ -128,6 +129,7 @@ const PlayingBars = memo(function PlayingBars() {
 
 export const NowPlaying = memo(function NowPlaying() {
   const { music: data, isLoading, isError: error } = useMusic();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   if (isLoading) {
     return (
@@ -169,40 +171,49 @@ export const NowPlaying = memo(function NowPlaying() {
   }
 
   return (
-    <a
-      href={data.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block rounded-m3-xl hover:rounded-m3-2xl active:rounded-m3-lg bg-md-secondary-container/75 hover:bg-md-secondary-container p-5 shape-morph overflow-hidden relative select-none"
-    >
-      <Ripple color="var(--md-sys-color-on-secondary-container)" />
-      <div className="flex items-center gap-4">
-        <AlbumCover 
-          alt={data.album || data.name || 'Album Art'} 
-          coverUrl={data.albumImageUrl}
-          trackName={data.name}
-          artistName={data.artists}
-        />
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-md-primary text-md-on-primary px-2.5 py-0.5 rounded-full tracking-wide">
-              <PlayingBars />
-              <span>{data.platform || 'Now Playing'}</span>
-            </span>
+    <>
+      <button
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+        className="group block w-full text-left cursor-pointer rounded-m3-xl hover:rounded-m3-2xl active:rounded-m3-lg bg-md-secondary-container/75 hover:bg-md-secondary-container p-5 shape-morph overflow-hidden relative select-none"
+      >
+        <Ripple color="var(--md-sys-color-on-secondary-container)" />
+        <div className="flex items-center gap-4">
+          <AlbumCover 
+            alt={data.album || data.name || 'Album Art'} 
+            coverUrl={data.albumImageUrl}
+            trackName={data.name}
+            artistName={data.artists}
+          />
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-md-primary text-md-on-primary px-2.5 py-0.5 rounded-full tracking-wide">
+                <PlayingBars />
+                <span>{data.platform || 'Now Playing'}</span>
+              </span>
+            </div>
+            <h3 className="type-title text-md-on-secondary-container text-base sm:text-lg truncate">
+              {data.name}
+            </h3>
+            <p className="text-md-on-secondary-container/80 font-medium text-xs sm:text-sm truncate">
+              {data.artists}
+            </p>
           </div>
-          <h3 className="type-title text-md-on-secondary-container text-base sm:text-lg truncate">
-            {data.name}
-          </h3>
-          <p className="text-md-on-secondary-container/80 font-medium text-xs sm:text-sm truncate">
-            {data.artists}
-          </p>
-        </div>
 
-        {/* Pixel Media Notification Action FAB */}
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-m3-md group-hover:rounded-3xl bg-md-primary text-md-on-primary shape-morph shadow-sm">
-          <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+          {/* Pixel Media Notification Action FAB */}
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-m3-md group-hover:rounded-3xl bg-md-primary text-md-on-primary shape-morph shadow-sm">
+            <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+          </div>
         </div>
-      </div>
-    </a>
+      </button>
+
+      <MusicLinksDialog
+        dialogRef={dialogRef}
+        trackName={data.name || ''}
+        artists={data.artists}
+        coverUrl={data.albumImageUrl}
+        koitoUrl={data.url}
+      />
+    </>
   );
 });

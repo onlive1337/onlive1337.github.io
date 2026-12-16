@@ -1,98 +1,25 @@
 "use client"
-import { memo, useState, useEffect, useRef, useCallback } from 'react';
+import { memo, useState, useRef } from 'react';
 import Image from 'next/image';
 import { Music, Volume2, ArrowUpRight } from 'lucide-react';
 import { useMusic } from '@/hooks/use-music';
 import { Ripple } from "@/components/ui/Ripple";
 import { MusicLinksDialog } from "@/components/ui/MusicLinksDialog";
 
-const coverCache = new Map<string, string>();
-
 const AlbumCover = memo(function AlbumCover({
   alt,
   coverUrl,
-  trackName,
-  artistName
 }: {
   alt: string;
   coverUrl?: string;
-  trackName?: string;
-  artistName?: string;
 }) {
   const [failedCoverUrl, setFailedCoverUrl] = useState<string | null>(null);
-  const [appleMusicUrl, setAppleMusicUrl] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const abortControllerRef = useRef<AbortController | null>(null);
   const hasValidCover = Boolean(coverUrl && failedCoverUrl !== coverUrl);
 
-  const fetchCover = useCallback(async (track: string, artist: string) => {
-    const cacheKey = `${track}-${artist}`;
-
-    if (coverCache.has(cacheKey)) {
-      setAppleMusicUrl(coverCache.get(cacheKey)!);
-      setIsLoading(false);
-      return;
-    }
-
-    abortControllerRef.current?.abort();
-    abortControllerRef.current = new AbortController();
-
-    setIsLoading(true);
-    try {
-      const query = encodeURIComponent(`${track} ${artist}`);
-      const response = await fetch(
-        `https://itunes.apple.com/search?term=${query}&entity=song&limit=1`,
-        { signal: abortControllerRef.current.signal }
-      );
-      if (!response.ok) {
-        setAppleMusicUrl(null);
-        return;
-      }
-      const data = await response.json();
-
-      if (data.results && data.results[0]) {
-        const artwork = data.results[0].artworkUrl100.replace('100x100bb', '300x300bb');
-        coverCache.set(cacheKey, artwork);
-        setAppleMusicUrl(artwork);
-      } else {
-        setAppleMusicUrl(null);
-      }
-    } catch (err) {
-      if (err instanceof Error && err.name !== 'AbortError') {
-        console.error('Failed to fetch Apple Music cover:', err);
-      }
-      setAppleMusicUrl(null);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (hasValidCover) {
-      abortControllerRef.current?.abort();
-      setIsLoading(false);
-      return;
-    }
-
-    if (!trackName || !artistName) {
-      setAppleMusicUrl(null);
-      setIsLoading(false);
-      return;
-    }
-
-    void fetchCover(trackName, artistName);
-
-    return () => {
-      abortControllerRef.current?.abort();
-    };
-  }, [hasValidCover, trackName, artistName, fetchCover]);
-
-  const resolvedUrl = hasValidCover ? coverUrl : appleMusicUrl;
-
-  if ((!hasValidCover && isLoading) || !resolvedUrl) {
+  if (!hasValidCover || !coverUrl) {
     return (
       <div className="relative h-18 w-18 shrink-0 bg-md-surface-container-highest rounded-m3-lg flex items-center justify-center">
-        <Music className={`h-8 w-8 text-md-on-surface-variant ${!hasValidCover && isLoading ? 'animate-pulse' : ''}`} />
+        <Music className="h-8 w-8 text-md-on-surface-variant" />
       </div>
     );
   }
@@ -100,15 +27,11 @@ const AlbumCover = memo(function AlbumCover({
   return (
     <div className="relative h-18 w-18 shrink-0 shadow-md rounded-m3-lg group-hover:rounded-m3-xl shape-morph overflow-hidden">
       <Image
-        src={resolvedUrl}
+        src={coverUrl}
         alt={alt}
         width={300}
         height={300}
-        onError={() => {
-          if (hasValidCover && coverUrl) {
-            setFailedCoverUrl(coverUrl);
-          }
-        }}
+        onError={() => setFailedCoverUrl(coverUrl)}
         className="object-cover absolute inset-0 w-full h-full group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         quality={80}
         sizes="72px"
@@ -179,11 +102,9 @@ export const NowPlaying = memo(function NowPlaying() {
       >
         <Ripple color="var(--md-sys-color-on-secondary-container)" />
         <div className="flex items-center gap-4">
-          <AlbumCover 
-            alt={data.album || data.name || 'Album Art'} 
+          <AlbumCover
+            alt={data.album || data.name || 'Album Art'}
             coverUrl={data.albumImageUrl}
-            trackName={data.name}
-            artistName={data.artists}
           />
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2">

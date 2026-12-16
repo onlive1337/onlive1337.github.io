@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.cloudflare.steamstatic.com', pathname: '/steam/**' },
       { protocol: 'https', hostname: 'is*.mzstatic.com', pathname: '/**' },
       { protocol: 'https', hostname: 'music.onswix.me', pathname: '/image/**' },
+      { protocol: 'https', hostname: '*.dzcdn.net', pathname: '/images/**' },
     ],
   },
 };

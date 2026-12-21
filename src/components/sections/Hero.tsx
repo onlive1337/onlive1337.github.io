@@ -269,14 +269,6 @@ export function Hero() {
                     />
                   </div>
                 </div>
-                {!isLoading && (
-                  <span
-                    aria-label={`Discord status: ${statusLabels[status]}`}
-                    className="absolute bottom-0 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-surface ring-2 ring-surface"
-                  >
-                    <StatusDot status={status} className="h-3 w-3" />
-                  </span>
-                )}
               </div>
 
               {/* Name & bio */}

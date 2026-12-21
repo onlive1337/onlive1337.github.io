@@ -126,8 +126,6 @@ export function buildAlbumCardStyle(seeds: AlbumSeedColors, isDark: boolean): CS
     '--np-track': isDark ? `${onSurface}29` : `${onSurface}1f`,
     '--np-fill': hexFromArgb(scheme.primary),
     '--np-thumb': onSurface,
-    '--np-badge-bg': hexFromArgb(scheme.primaryContainer),
-    '--np-badge-fg': hexFromArgb(scheme.onPrimaryContainer),
     '--np-ripple': onSurface,
   } as CSSProperties;
 }

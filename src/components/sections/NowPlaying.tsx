@@ -2,7 +2,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
-import { Music, Volume2, ArrowUpRight } from 'lucide-react';
+import { Music, Volume2 } from 'lucide-react';
 import { useMusic } from '@/hooks/use-music';
 import { Ripple } from "@/components/ui/Ripple";
 import { MusicLinksDialog } from "@/components/ui/MusicLinksDialog";
@@ -49,16 +49,6 @@ const AlbumCover = memo(function AlbumCover({
         quality={80}
         sizes="96px"
       />
-    </div>
-  );
-});
-
-const PlayingBars = memo(function PlayingBars() {
-  return (
-    <div className="flex items-end gap-[2px] h-3 w-3.5 shrink-0 select-none pointer-events-none">
-      <span className="w-[2.5px] bg-current rounded-full animate-bar-1" />
-      <span className="w-[2.5px] bg-current rounded-full animate-bar-2" />
-      <span className="w-[2.5px] bg-current rounded-full animate-bar-3" />
     </div>
   );
 });
@@ -243,25 +233,12 @@ export const NowPlaying = memo(function NowPlaying() {
 
           <div className="min-w-0 flex-1 flex flex-col justify-between self-stretch py-0.5 gap-2.5">
             <div className="space-y-0.5 min-w-0">
-              <div className="flex items-center justify-between gap-2 min-w-0">
-                <p
-                  className="text-xs sm:text-sm font-medium truncate"
-                  style={{ color: 'var(--np-artist, var(--md-sys-color-on-surface-variant))' }}
-                >
-                  {data.artists || 'Unknown artist'}
-                </p>
-                <span
-                  className="inline-flex shrink-0 items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide"
-                  style={{
-                    backgroundColor: 'var(--np-badge-bg, var(--md-sys-color-primary-container))',
-                    color: 'var(--np-badge-fg, var(--md-sys-color-on-primary-container))',
-                  }}
-                >
-                  <PlayingBars />
-                  <span>{data.platform || 'Koito'}</span>
-                  <ArrowUpRight className="w-3 h-3 opacity-75 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                </span>
-              </div>
+              <p
+                className="text-xs sm:text-sm font-medium truncate"
+                style={{ color: 'var(--np-artist, var(--md-sys-color-on-surface-variant))' }}
+              >
+                {data.artists || 'Unknown artist'}
+              </p>
               <h3
                 className="type-title text-base sm:text-lg truncate leading-snug"
                 style={{ color: 'var(--np-title, var(--md-sys-color-on-surface))' }}

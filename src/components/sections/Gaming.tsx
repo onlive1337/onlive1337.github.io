@@ -19,9 +19,10 @@ export const Gaming = memo(function Gaming() {
   } | null>(null);
 
   const imageUrl = data?.imageUrl;
+  const isPlaying = Boolean(data?.isPlaying);
 
   useEffect(() => {
-    if (!imageUrl) return;
+    if (!isPlaying || !imageUrl) return;
 
     let cancelled = false;
     void extractSeedColors(imageUrl).then((seeds) => {
@@ -33,7 +34,7 @@ export const Gaming = memo(function Gaming() {
     return () => {
       cancelled = true;
     };
-  }, [imageUrl]);
+  }, [isPlaying, imageUrl]);
 
   if (isLoading) {
     return (
@@ -77,9 +78,10 @@ export const Gaming = memo(function Gaming() {
   }
 
   const isDark = resolvedTheme !== 'light';
-  const activeSeeds = imageUrl && themeEntry?.url === imageUrl ? themeEntry.seeds : null;
+  const activeSeeds =
+    isPlaying && imageUrl && themeEntry?.url === imageUrl ? themeEntry.seeds : null;
   const needsAmbientFallback = Boolean(
-    imageUrl && themeEntry?.url === imageUrl && !themeEntry.seeds
+    isPlaying && imageUrl && themeEntry?.url === imageUrl && !themeEntry.seeds
   );
   const cardStyle = activeSeeds ? buildAlbumCardStyle(activeSeeds, isDark) : undefined;
 
@@ -88,13 +90,21 @@ export const Gaming = memo(function Gaming() {
       href={`https://store.steampowered.com/app/${data.gameId}`}
       target="_blank"
       rel="noopener noreferrer"
-      style={{
-        ...cardStyle,
-        backgroundImage:
-          'linear-gradient(135deg, var(--np-bg-start, var(--app-surface)), var(--np-bg-end, var(--app-surface-subtle)))',
-        borderColor: 'var(--np-border, var(--app-border))',
-      }}
-      className="group relative flex w-full items-center gap-4 text-left rounded-2xl p-3.5 sm:p-4 overflow-hidden select-none border shadow-sm hover:shadow-md transition-all duration-300"
+      style={
+        isPlaying
+          ? {
+              ...cardStyle,
+              backgroundImage:
+                'linear-gradient(135deg, var(--np-bg-start, var(--app-surface)), var(--np-bg-end, var(--app-surface-subtle)))',
+              borderColor: 'var(--np-border, var(--app-border))',
+            }
+          : undefined
+      }
+      className={
+        isPlaying
+          ? 'group relative flex w-full items-center gap-4 text-left rounded-2xl p-3.5 sm:p-4 overflow-hidden select-none border shadow-sm hover:shadow-md transition-all duration-300'
+          : 'group relative flex w-full items-center gap-4 text-left rounded-2xl p-3.5 sm:p-4 overflow-hidden select-none bg-surface hover:bg-surface-subtle border border-border hover:border-border-strong shadow-sm transition-colors duration-200'
+      }
     >
       {needsAmbientFallback && imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -107,7 +117,13 @@ export const Gaming = memo(function Gaming() {
       )}
 
       <div className="relative z-10 flex w-full items-center gap-4 min-w-0">
-        <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 shadow-md rounded-xl overflow-hidden border border-black/10 dark:border-white/10">
+        <div
+          className={
+            isPlaying
+              ? 'relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 shadow-md rounded-xl overflow-hidden border border-black/10 dark:border-white/10'
+              : 'relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 shadow-sm rounded-xl overflow-hidden border border-border'
+          }
+        >
           <Image
             src={data.imageUrl!}
             alt={data.name!}
@@ -122,17 +138,28 @@ export const Gaming = memo(function Gaming() {
         <div className="min-w-0 flex-1 flex flex-col justify-between self-stretch py-0.5 gap-2.5">
           <div className="space-y-0.5 min-w-0">
             <div
-              className="flex items-center gap-1.5 text-xs sm:text-sm font-medium truncate"
-              style={{ color: 'var(--np-artist, var(--app-fg-muted))' }}
+              className={
+                isPlaying
+                  ? 'flex items-center gap-2 text-xs sm:text-sm font-medium truncate'
+                  : 'flex items-center gap-1.5 text-xs sm:text-sm font-medium text-fg-muted truncate'
+              }
+              style={isPlaying ? { color: 'var(--np-artist, var(--app-fg-muted))' } : undefined}
             >
-              {data.isPlaying && (
-                <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+              {isPlaying && (
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
               )}
-              <span>{data.isPlaying ? 'Playing on Steam' : 'Recently on Steam'}</span>
+              <span>{isPlaying ? 'Playing on Steam' : 'Recently on Steam'}</span>
             </div>
             <h3
-              className="text-base sm:text-lg font-bold tracking-tight truncate leading-snug"
-              style={{ color: 'var(--np-title, var(--app-fg))' }}
+              className={
+                isPlaying
+                  ? 'text-base sm:text-lg font-bold tracking-tight truncate leading-snug'
+                  : 'text-base sm:text-lg font-bold tracking-tight text-fg truncate leading-snug'
+              }
+              style={isPlaying ? { color: 'var(--np-title, var(--app-fg))' } : undefined}
             >
               {data.name!}
             </h3>
@@ -140,18 +167,26 @@ export const Gaming = memo(function Gaming() {
 
           <div className="flex items-center justify-between gap-2">
             <p
-              className="font-mono text-[11px] font-medium truncate"
-              style={{ color: 'var(--np-time, var(--app-fg-muted))' }}
+              className={
+                isPlaying
+                  ? 'font-mono text-[11px] font-medium truncate'
+                  : 'font-mono text-[11px] font-medium text-fg-muted truncate'
+              }
+              style={isPlaying ? { color: 'var(--np-time, var(--app-fg-muted))' } : undefined}
             >
-              {data.isPlaying
+              {isPlaying
                 ? 'In-game right now'
                 : data.playTime2Weeks
                   ? `${Math.round(data.playTime2Weeks / 60)} hrs past 2 weeks`
                   : 'Recently launched'}
             </p>
             <ArrowUpRight
-              className="h-4 w-4 shrink-0 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
-              style={{ color: 'var(--np-title, var(--app-fg))' }}
+              className={
+                isPlaying
+                  ? 'h-4 w-4 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300'
+                  : 'h-4 w-4 shrink-0 text-fg-subtle group-hover:text-fg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300'
+              }
+              style={isPlaying ? { color: 'var(--np-title, var(--app-fg))' } : undefined}
             />
           </div>
         </div>

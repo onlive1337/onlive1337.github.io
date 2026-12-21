@@ -3,386 +3,167 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --animate-wave: wave 20s linear infinite;
-  --animate-wave-reverse: wave-reverse 25s linear infinite;
+  --color-bg: var(--app-bg);
+  --color-surface: var(--app-surface);
+  --color-surface-subtle: var(--app-surface-subtle);
+  --color-surface-elevated: var(--app-surface-elevated);
+  --color-border: var(--app-border);
+  --color-border-strong: var(--app-border-strong);
+  --color-fg: var(--app-fg);
+  --color-fg-muted: var(--app-fg-muted);
+  --color-fg-subtle: var(--app-fg-subtle);
+  --color-accent: var(--app-accent);
+  --color-accent-fg: var(--app-accent-fg);
 
-  /* Material You 3 Expressive (2025 Spec) Color Tokens */
-  --color-md-primary: var(--md-sys-color-primary);
-  --color-md-primary-dim: var(--md-sys-color-primary-dim);
-  --color-md-on-primary: var(--md-sys-color-on-primary);
-  --color-md-primary-container: var(--md-sys-color-primary-container);
-  --color-md-on-primary-container: var(--md-sys-color-on-primary-container);
-  --color-md-primary-fixed: var(--md-sys-color-primary-fixed);
-  --color-md-primary-fixed-dim: var(--md-sys-color-primary-fixed-dim);
-  --color-md-on-primary-fixed: var(--md-sys-color-on-primary-fixed);
-  --color-md-on-primary-fixed-variant: var(--md-sys-color-on-primary-fixed-variant);
-
-  --color-md-secondary: var(--md-sys-color-secondary);
-  --color-md-secondary-dim: var(--md-sys-color-secondary-dim);
-  --color-md-on-secondary: var(--md-sys-color-on-secondary);
-  --color-md-secondary-container: var(--md-sys-color-secondary-container);
-  --color-md-on-secondary-container: var(--md-sys-color-on-secondary-container);
-  --color-md-secondary-fixed: var(--md-sys-color-secondary-fixed);
-  --color-md-secondary-fixed-dim: var(--md-sys-color-secondary-fixed-dim);
-  --color-md-on-secondary-fixed: var(--md-sys-color-on-secondary-fixed);
-  --color-md-on-secondary-fixed-variant: var(--md-sys-color-on-secondary-fixed-variant);
-
-  --color-md-tertiary: var(--md-sys-color-tertiary);
-  --color-md-tertiary-dim: var(--md-sys-color-tertiary-dim);
-  --color-md-on-tertiary: var(--md-sys-color-on-tertiary);
-  --color-md-tertiary-container: var(--md-sys-color-tertiary-container);
-  --color-md-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
-  --color-md-tertiary-fixed: var(--md-sys-color-tertiary-fixed);
-  --color-md-tertiary-fixed-dim: var(--md-sys-color-tertiary-fixed-dim);
-  --color-md-on-tertiary-fixed: var(--md-sys-color-on-tertiary-fixed);
-  --color-md-on-tertiary-fixed-variant: var(--md-sys-color-on-tertiary-fixed-variant);
-
-  --color-md-error: var(--md-sys-color-error);
-  --color-md-error-dim: var(--md-sys-color-error-dim);
-  --color-md-on-error: var(--md-sys-color-on-error);
-  --color-md-error-container: var(--md-sys-color-error-container);
-  --color-md-on-error-container: var(--md-sys-color-on-error-container);
-
-  --color-md-background: var(--md-sys-color-background);
-  --color-md-on-background: var(--md-sys-color-on-background);
-  --color-md-surface: var(--md-sys-color-surface);
-  --color-md-on-surface: var(--md-sys-color-on-surface);
-  --color-md-surface-variant: var(--md-sys-color-surface-variant);
-  --color-md-on-surface-variant: var(--md-sys-color-on-surface-variant);
-  --color-md-outline: var(--md-sys-color-outline);
-  --color-md-outline-variant: var(--md-sys-color-outline-variant);
-  --color-md-shadow: var(--md-sys-color-shadow);
-  --color-md-scrim: var(--md-sys-color-scrim);
-  --color-md-inverse-surface: var(--md-sys-color-inverse-surface);
-  --color-md-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
-  --color-md-inverse-primary: var(--md-sys-color-inverse-primary);
-
-  /* Tonal surface roles (MD3E 2025 surface system) */
-  --color-md-surface-dim: var(--md-sys-color-surface-dim);
-  --color-md-surface-bright: var(--md-sys-color-surface-bright);
-  --color-md-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
-  --color-md-surface-container-low: var(--md-sys-color-surface-container-low);
-  --color-md-surface-container: var(--md-sys-color-surface-container);
-  --color-md-surface-container-high: var(--md-sys-color-surface-container-high);
-  --color-md-surface-container-highest: var(--md-sys-color-surface-container-highest);
-  --color-md-surface-tint: var(--md-sys-color-surface-tint);
-
-  /* Fonts */
-  --font-sans: var(--font-inter), sans-serif;
-  --font-display: var(--font-roboto-flex), var(--font-inter), sans-serif;
-
-  /* MD3 Expressive shape scale → rounded-m3-* utilities */
-  --radius-m3-xs: 6px;
-  --radius-m3-sm: 10px;
-  --radius-m3-md: 16px;
-  --radius-m3-lg: 22px;
-  --radius-m3-xl: 28px;
-  --radius-m3-2xl: 36px;
-
-  --animate-ripple: ripple 600ms cubic-bezier(0.2, 0, 0, 1);
-  --animate-bar-1: bar-1 0.8s infinite ease-in-out alternate;
-  --animate-bar-2: bar-2 1.2s infinite ease-in-out alternate;
-  --animate-bar-3: bar-3 0.9s infinite ease-in-out alternate;
-
-  @keyframes ripple {
-    from {
-      transform: scale(0);
-      opacity: 0.35;
-    }
-    to {
-      transform: scale(1);
-      opacity: 0;
-    }
-  }
-
-  @keyframes bar-1 {
-    0% { height: 20%; }
-    100% { height: 100%; }
-  }
-  @keyframes bar-2 {
-    0% { height: 40%; }
-    100% { height: 100%; }
-  }
-  @keyframes bar-3 {
-    0% { height: 10%; }
-    100% { height: 100%; }
-  }
-}
-
-@keyframes wave {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-100%); }
-}
-
-@keyframes wave-reverse {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(0%); }
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: light dark;
 
-    /* Default fallback declarations for MD3E 2025 & View Transition custom properties */
-    --md-sys-color-primary-dim: #7333ab;
-    --md-sys-color-secondary-dim: #824c72;
-    --md-sys-color-tertiary-dim: #006879;
-    --md-sys-color-error-dim: #b3261e;
-    --md-sys-color-background: #fef7ff;
-    --md-sys-color-on-background: #1d1a22;
-    --md-sys-color-surface-variant: #e8def8;
-    --md-sys-color-surface-tint: #8e4ec6;
+    --app-bg-light: #fafafa;
+    --app-bg-dark: #09090b;
+    --app-surface-light: #ffffff;
+    --app-surface-dark: #111113;
+    --app-surface-subtle-light: #f4f4f5;
+    --app-surface-subtle-dark: #18181b;
+    --app-surface-elevated-light: #e4e4e7;
+    --app-surface-elevated-dark: #27272a;
+    --app-border-light: #e4e4e7;
+    --app-border-dark: #232327;
+    --app-border-strong-light: #d4d4d8;
+    --app-border-strong-dark: #333338;
+    --app-fg-light: #09090b;
+    --app-fg-dark: #fafafa;
+    --app-fg-muted-light: #52525b;
+    --app-fg-muted-dark: #a1a1aa;
+    --app-fg-subtle-light: #71717a;
+    --app-fg-subtle-dark: #71717a;
+    --app-accent-light: #18181b;
+    --app-accent-dark: #fafafa;
+    --app-accent-fg-light: #fafafa;
+    --app-accent-fg-dark: #09090b;
+    --dot-grid-light: rgba(0, 0, 0, 0.085);
+    --dot-grid-dark: rgba(255, 255, 255, 0.065);
+
+    /* Fallback defaults for browsers without light-dark() */
+    --app-bg: var(--app-bg-light);
+    --app-surface: var(--app-surface-light);
+    --app-surface-subtle: var(--app-surface-subtle-light);
+    --app-surface-elevated: var(--app-surface-elevated-light);
+    --app-border: var(--app-border-light);
+    --app-border-strong: var(--app-border-strong-light);
+    --app-fg: var(--app-fg-light);
+    --app-fg-muted: var(--app-fg-muted-light);
+    --app-fg-subtle: var(--app-fg-subtle-light);
+    --app-accent: var(--app-accent-light);
+    --app-accent-fg: var(--app-accent-fg-light);
+    --dot-grid-color: var(--dot-grid-light);
+
+    @media (prefers-color-scheme: dark) {
+      --app-bg: var(--app-bg-dark);
+      --app-surface: var(--app-surface-dark);
+      --app-surface-subtle: var(--app-surface-subtle-dark);
+      --app-surface-elevated: var(--app-surface-elevated-dark);
+      --app-border: var(--app-border-dark);
+      --app-border-strong: var(--app-border-strong-dark);
+      --app-fg: var(--app-fg-dark);
+      --app-fg-muted: var(--app-fg-muted-dark);
+      --app-fg-subtle: var(--app-fg-subtle-dark);
+      --app-accent: var(--app-accent-dark);
+      --app-accent-fg: var(--app-accent-fg-dark);
+      --dot-grid-color: var(--dot-grid-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --app-bg: light-dark(var(--app-bg-light), var(--app-bg-dark));
+      --app-surface: light-dark(var(--app-surface-light), var(--app-surface-dark));
+      --app-surface-subtle: light-dark(var(--app-surface-subtle-light), var(--app-surface-subtle-dark));
+      --app-surface-elevated: light-dark(var(--app-surface-elevated-light), var(--app-surface-elevated-dark));
+      --app-border: light-dark(var(--app-border-light), var(--app-border-dark));
+      --app-border-strong: light-dark(var(--app-border-strong-light), var(--app-border-strong-dark));
+      --app-fg: light-dark(var(--app-fg-light), var(--app-fg-dark));
+      --app-fg-muted: light-dark(var(--app-fg-muted-light), var(--app-fg-muted-dark));
+      --app-fg-subtle: light-dark(var(--app-fg-subtle-light), var(--app-fg-subtle-dark));
+      --app-accent: light-dark(var(--app-accent-light), var(--app-accent-dark));
+      --app-accent-fg: light-dark(var(--app-accent-fg-light), var(--app-accent-fg-dark));
+      --dot-grid-color: light-dark(var(--dot-grid-light), var(--dot-grid-dark));
+      scrollbar-color: light-dark(#c4c4c9, #3f3f46) transparent;
+    }
+
     --vt-x: 50%;
     --vt-y: 50%;
     --vt-r: 150%;
-
-    /* MD3 Expressive smooth motion easings — fluid deceleration without abrupt jumps */
-    --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-emphasized-decel: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-    --ease-spring-bounce: cubic-bezier(0.25, 1.15, 0.4, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  html {
-    background-color: var(--md-sys-color-background, white);
+  html.light {
+    color-scheme: light;
+    --app-bg: var(--app-bg-light);
+    --app-surface: var(--app-surface-light);
+    --app-surface-subtle: var(--app-surface-subtle-light);
+    --app-surface-elevated: var(--app-surface-elevated-light);
+    --app-border: var(--app-border-light);
+    --app-border-strong: var(--app-border-strong-light);
+    --app-fg: var(--app-fg-light);
+    --app-fg-muted: var(--app-fg-muted-light);
+    --app-fg-subtle: var(--app-fg-subtle-light);
+    --app-accent: var(--app-accent-light);
+    --app-accent-fg: var(--app-accent-fg-light);
+    --dot-grid-color: var(--dot-grid-light);
   }
 
   html.dark {
     color-scheme: dark;
-    background-color: var(--md-sys-color-background, black);
-    --md-sys-color-background: #141218;
-    --md-sys-color-on-background: #e6e0e9;
-    --md-sys-color-surface: #141218;
-    --md-sys-color-on-surface: #e6e0e9;
-    --md-sys-color-on-surface-variant: #cac4d0;
-    --md-sys-color-surface-variant: #49454f;
-    --md-sys-color-surface-container-lowest: #0f0d13;
-    --md-sys-color-surface-container-low: #1d1b20;
-    --md-sys-color-surface-container: #211f26;
-    --md-sys-color-surface-container-high: #2b2930;
-    --md-sys-color-surface-container-highest: #36343b;
-    --md-sys-color-primary: #d0bcff;
-    --md-sys-color-on-primary: #381e72;
-    --md-sys-color-primary-container: #4f378b;
-    --md-sys-color-on-primary-container: #eaddff;
-    --md-sys-color-secondary: #ccc2dc;
-    --md-sys-color-on-secondary: #332d41;
-    --md-sys-color-secondary-container: #4a4458;
-    --md-sys-color-on-secondary-container: #e8def8;
-    --md-sys-color-tertiary: #efb8c8;
-    --md-sys-color-on-tertiary: #492532;
-    --md-sys-color-tertiary-container: #633b48;
-    --md-sys-color-on-tertiary-container: #ffd8e4;
-    --md-sys-color-outline: #938f99;
-    --md-sys-color-outline-variant: #49454f;
-    --md-sys-color-inverse-surface: #e6e0e9;
-    --md-sys-color-inverse-on-surface: #322f35;
+    --app-bg: var(--app-bg-dark);
+    --app-surface: var(--app-surface-dark);
+    --app-surface-subtle: var(--app-surface-subtle-dark);
+    --app-surface-elevated: var(--app-surface-elevated-dark);
+    --app-border: var(--app-border-dark);
+    --app-border-strong: var(--app-border-strong-dark);
+    --app-fg: var(--app-fg-dark);
+    --app-fg-muted: var(--app-fg-muted-dark);
+    --app-fg-subtle: var(--app-fg-subtle-dark);
+    --app-accent: var(--app-accent-dark);
+    --app-accent-fg: var(--app-accent-fg-dark);
+    --dot-grid-color: var(--dot-grid-dark);
   }
 
+  html,
   body {
-    background-color: inherit;
-  }
-
-  /*noinspection CssInvalidHtmlTagReference*/
-  md-ripple {
-    --md-ripple-hover-color: var(--md-sys-color-primary);
-    --md-ripple-pressed-color: var(--md-sys-color-primary);
-    --md-ripple-hover-opacity: 0.08;
-    --md-ripple-pressed-opacity: 0.12;
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  html, body {
     min-height: 100dvh;
-    background-color: inherit;
+    background-color: var(--app-bg);
+    color: var(--app-fg);
   }
 
   body {
-    @apply text-md-on-background font-sans;
+    font-family: var(--font-sans);
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  input, textarea {
-    @apply focus:outline-none focus:ring-2 focus:ring-md-primary/50;
+  ::selection {
+    background-color: var(--app-accent);
+    color: var(--app-accent-fg);
+  }
+
+  input,
+  textarea {
+    @apply focus:outline-none focus:ring-2 focus:ring-border-strong;
   }
 }
 
-@media (max-width: 767px) {
-  body {
-    scrollbar-width: none;
-  }
-
-  ::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@media (min-width: 768px) {
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-md-outline-variant/30 rounded-full hover:bg-md-outline-variant/50 transition-colors;
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    @apply bg-md-outline-variant/30 hover:bg-md-outline-variant/50;
-  }
-}
-
-@layer components {
-  /* Expressive type scale (MD3E) — variable Roboto Flex axes (wdth, GRAD, opsz) */
-  .type-display {
-    font-family: var(--font-display), sans-serif;
-    font-weight: 850;
-    font-size: clamp(2.85rem, 7vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    font-variation-settings: 'wdth' 118, 'GRAD' 40, 'opsz' 72;
-  }
-
-  .type-headline {
-    font-family: var(--font-display), sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.85rem, 4vw, 2.6rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    font-variation-settings: 'wdth' 110, 'GRAD' 20, 'opsz' 36;
-  }
-
-  .type-title {
-    font-family: var(--font-display), sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    font-variation-settings: 'wdth' 104, 'GRAD' 0, 'opsz' 20;
-    transition: font-variation-settings 0.55s var(--ease-emphasized), color 0.45s var(--ease-emphasized);
-  }
-
-  .group:hover .type-title {
-    font-variation-settings: 'wdth' 107, 'GRAD' 35, 'opsz' 20;
-  }
-
-  /* Shape morph: corners relax on hover and tighten on press with smooth fluid easing. */
-  .shape-morph {
-    transition:
-      border-radius 0.55s var(--ease-spring),
-      transform 0.55s var(--ease-spring),
-      box-shadow 0.5s var(--ease-emphasized),
-      background-color 0.5s var(--ease-emphasized),
-      border-color 0.5s var(--ease-emphasized),
-      color 0.45s var(--ease-emphasized),
-      font-variation-settings 0.55s var(--ease-emphasized);
-  }
-
-  /* Android 16 Segmented List item: outer group corners are 28px (xl),
-     inner adjacent corners are 10px (sm), and hovered/pressed items morph
-     smoothly into full expressive cards. */
-  .m3-segmented-item {
-    border-radius: var(--radius-m3-sm);
-    transition:
-      border-radius 0.55s var(--ease-spring),
-      transform 0.55s var(--ease-spring),
-      background-color 0.5s var(--ease-emphasized),
-      box-shadow 0.5s var(--ease-emphasized);
-  }
-
-  .m3-segmented-item:first-child {
-    border-top-left-radius: var(--radius-m3-xl);
-    border-top-right-radius: var(--radius-m3-xl);
-  }
-
-  .m3-segmented-item:last-child {
-    border-bottom-left-radius: var(--radius-m3-xl);
-    border-bottom-right-radius: var(--radius-m3-xl);
-  }
-
-  .m3-segmented-item:hover,
-  .m3-segmented-item:focus-visible {
-    border-radius: var(--radius-m3-xl);
-  }
-
-  .m3-segmented-item:active {
-    border-radius: var(--radius-m3-lg);
-  }
-}
-
-/* Expressive backdrop colour fields (Background.tsx). Soft radial blobs that
-   re-tint with the palette tokens and drift slowly. */
-.bg-blob {
-  position: absolute;
-  border-radius: 9999px;
-  opacity: 0.2;
-  will-change: transform;
-}
-
-.dark .bg-blob {
-  opacity: 0.28;
-}
-
-.bg-blob-1 {
-  width: 46rem;
-  height: 46rem;
-  top: -14rem;
-  left: -10rem;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--md-sys-color-primary) 60%, transparent), transparent 68%);
-  animation: blob-drift-1 26s var(--ease-emphasized) infinite alternate;
-}
-
-.bg-blob-2 {
-  width: 40rem;
-  height: 40rem;
-  top: 18%;
-  right: -12rem;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--md-sys-color-tertiary) 55%, transparent), transparent 68%);
-  animation: blob-drift-2 32s var(--ease-emphasized) infinite alternate;
-}
-
-.bg-blob-3 {
-  width: 38rem;
-  height: 38rem;
-  bottom: -14rem;
-  left: 22%;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--md-sys-color-secondary) 55%, transparent), transparent 68%);
-  animation: blob-drift-3 28s var(--ease-emphasized) infinite alternate;
-}
-
-@keyframes blob-drift-1 {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(6rem, 4rem, 0) scale(1.12); }
-}
-
-@keyframes blob-drift-2 {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(-5rem, 3rem, 0) scale(1.08); }
-}
-
-@keyframes blob-drift-3 {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to   { transform: translate3d(4rem, -5rem, 0) scale(0.95); }
-}
-
+/* Circular theme switch via View Transitions API */
 @media (prefers-reduced-motion: no-preference) {
-  html.theme-vt .bg-blob {
-    animation-play-state: paused;
-  }
-
   html.theme-vt::view-transition-old(root) {
     animation: none;
     z-index: 0;
   }
 
   html.theme-vt::view-transition-new(root) {
-    animation: vt-theme-reveal 0.5s var(--ease-emphasized);
+    animation: vt-theme-reveal 0.45s var(--ease-smooth);
     z-index: 1;
   }
 
@@ -392,17 +173,7 @@
   }
 }
 
-/* Respect reduced-motion: drop spring overshoot and transforms. */
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --ease-spring: ease-out;
-    --ease-spring-bounce: ease-out;
-  }
-
-  .shape-morph {
-    transition: box-shadow 0.2s ease;
-  }
-
   *,
   *::before,
   *::after {
@@ -411,51 +182,37 @@
   }
 }
 
-@page {
-  size: A4 portrait;
-  margin: 0;
-}
-
-@media print {
-  html,
-  body {
-    background: #ffffff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-
 /* Native <dialog> top-layer entry/exit animations + scroll containment */
-dialog.m3-dialog {
+dialog.app-dialog {
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.3s;
-  transition-timing-function: var(--ease-emphasized);
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease-smooth);
   transition-behavior: allow-discrete;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog.m3-dialog {
-    transform: scale(0.94) translateY(8px);
+  dialog.app-dialog {
+    transform: scale(0.95) translateY(8px);
   }
 }
 
-dialog.m3-dialog:modal {
+dialog.app-dialog:modal {
   overscroll-behavior: contain;
 }
 
-dialog.m3-dialog::backdrop {
+dialog.app-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
   background-color: transparent;
   backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: 0.3s;
-  transition-timing-function: var(--ease-emphasized);
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease-smooth);
   transition-behavior: allow-discrete;
 }
 
-dialog.m3-dialog[open]:where(:not([data-closing])) {
+dialog.app-dialog[open]:where(:not([data-closing])) {
   opacity: 1;
 
   @starting-style {
@@ -466,12 +223,12 @@ dialog.m3-dialog[open]:where(:not([data-closing])) {
     transform: scale(1) translateY(0);
 
     @starting-style {
-      transform: scale(0.94) translateY(8px);
+      transform: scale(0.95) translateY(8px);
     }
   }
 
   &::backdrop {
-    background-color: color-mix(in srgb, var(--md-sys-color-scrim, #000000) 55%, transparent);
+    background-color: rgb(0 0 0 / 0.5);
     backdrop-filter: blur(4px);
 
     @starting-style {
@@ -482,45 +239,61 @@ dialog.m3-dialog[open]:where(:not([data-closing])) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  dialog.m3-dialog,
-  dialog.m3-dialog::backdrop {
+  dialog.app-dialog,
+  dialog.app-dialog::backdrop {
     transition-duration: 0.1s;
   }
 }
 
 /* Native <progress> for Now Playing card */
-progress.m3-music-progress {
+progress.music-progress {
   appearance: none;
   border: 0 solid;
   overflow: clip;
   display: block;
   width: 100%;
-  height: 6px;
+  height: 5px;
   border-radius: 9999px;
-  background: var(--np-track, color-mix(in srgb, var(--md-sys-color-on-surface-variant) 24%, transparent));
+  background: var(--np-track, color-mix(in srgb, var(--app-fg) 15%, transparent));
 }
 
-progress.m3-music-progress::-webkit-progress-bar {
+progress.music-progress::-webkit-progress-bar {
   background: transparent;
 }
 
-progress.m3-music-progress::-webkit-progress-value {
-  background: var(--np-fill, var(--md-sys-color-primary));
+progress.music-progress::-webkit-progress-value {
+  background: var(--np-fill, var(--app-fg));
   border-radius: 9999px;
   transition: inline-size 0.9s linear;
 }
 
-progress.m3-music-progress::-moz-progress-bar {
-  background: var(--np-fill, var(--md-sys-color-primary));
+progress.music-progress::-moz-progress-bar {
+  background: var(--np-fill, var(--app-fg));
   border-radius: 9999px;
   transition: inline-size 0.9s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  progress.m3-music-progress::-webkit-progress-value {
+  progress.music-progress::-webkit-progress-value {
     transition: none;
   }
-  progress.m3-music-progress::-moz-progress-bar {
+  progress.music-progress::-moz-progress-bar {
     transition: none;
+  }
+}
+
+/* Print layout for /resume vector PDF export */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

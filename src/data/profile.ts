@@ -5,8 +5,6 @@ export interface JobEntry {
   period: string;
   resumePeriod: string;
   highlights: string[];
-  iconStyle: string;
-  badgeStyle: string;
 }
 
 export const JOBS: JobEntry[] = [
@@ -21,8 +19,6 @@ export const JOBS: JobEntry[] = [
       "Analyze logs and monitoring data to diagnose and escalate incidents.",
       "Work with SQL and monitoring tools (Grafana, Zabbix, Prometheus) to track system health.",
     ],
-    iconStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
-    badgeStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
   },
   {
     title: "System Administrator",
@@ -35,8 +31,6 @@ export const JOBS: JobEntry[] = [
       "Provided 24/7 technical support for all computer systems and networks.",
       "Performed system patches and upgrades in a timely manner.",
     ],
-    iconStyle: "bg-md-primary-container text-md-on-primary-container",
-    badgeStyle: "bg-md-primary-container text-md-on-primary-container",
   },
   {
     title: "Front-End Developer",
@@ -49,8 +43,6 @@ export const JOBS: JobEntry[] = [
       "Participated in code reviews, feature planning, and design reviews.",
       "Developed front-end user interfaces for several complex web applications with HTML, CSS, and JavaScript.",
     ],
-    iconStyle: "bg-md-secondary-container text-md-on-secondary-container",
-    badgeStyle: "bg-md-secondary-container text-md-on-secondary-container",
   },
 ];
 
@@ -60,5 +52,4 @@ export const EDUCATION = {
   place: "ITPU",
   period: "September 2025 — 2029",
   resumePeriod: "September 2025 - 2029",
-  badgeStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
 } as const;

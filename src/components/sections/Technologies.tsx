@@ -1,106 +1,76 @@
 "use client";
-import { memo } from 'react';
-import { motion } from 'framer-motion';
-import { Code2, Layout, Server, Database, Wrench } from 'lucide-react';
-import { Ripple } from "@/components/ui/Ripple";
+import { Code2, Database, Layout, Server, Wrench } from 'lucide-react';
 
-const technologies = {
-  languages: {
+const technologies = [
+  {
+    category: "Languages",
     items: ["TypeScript", "JavaScript", "Python"],
     icon: Code2,
-    iconStyle: "bg-md-primary-container text-md-on-primary-container",
-    chipStyle: "bg-md-primary-container text-md-on-primary-container",
   },
-  frontend: {
+  {
+    category: "Frontend",
     items: ["React", "Next.js", "TailwindCSS", "Redux"],
     icon: Layout,
-    iconStyle: "bg-md-secondary-container text-md-on-secondary-container",
-    chipStyle: "bg-md-secondary-container text-md-on-secondary-container",
   },
-  backend: {
+  {
+    category: "Backend",
     items: ["Node.js", "Express", "FastAPI"],
     icon: Server,
-    iconStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
-    chipStyle: "bg-md-tertiary-container text-md-on-tertiary-container",
   },
-  databases: {
+  {
+    category: "Databases",
     items: ["PostgreSQL", "MongoDB"],
     icon: Database,
-    iconStyle: "bg-md-primary-container text-md-on-primary-container",
-    chipStyle: "bg-md-surface-container-highest text-md-on-surface",
   },
-  tools: {
+  {
+    category: "Tools",
     items: ["Git", "Docker", "VS Code", "Figma"],
     icon: Wrench,
-    iconStyle: "bg-md-secondary-container text-md-on-secondary-container",
-    chipStyle: "bg-md-surface-container-highest text-md-on-surface",
-  }
-} as const;
+  },
+] as const;
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 18, scale: 0.985 },
-  visible: {
-    opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: { type: "spring" as const, stiffness: 75, damping: 20, mass: 1 }
-  }
-};
-
-export const Technologies = memo(function Technologies() {
+export function Technologies() {
   return (
-    <section id="technologies" className="py-12 scroll-mt-24">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <h2 className="mb-8 text-center type-headline text-md-on-background">
+    <section aria-labelledby="technologies-heading" className="space-y-4">
+      <div className="space-y-1">
+        <h2
+          id="technologies-heading"
+          className="text-xl sm:text-2xl font-bold tracking-tight text-fg"
+        >
           Technologies
         </h2>
-        
-        <motion.div 
-          className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-center"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          {Object.entries(technologies).map(([category, { items, icon: Icon, iconStyle, chipStyle }]) => (
-            <motion.div
-              key={category}
-              variants={cardVariants}
-              className="group rounded-m3-xl hover:rounded-m3-2xl active:rounded-m3-lg bg-md-surface-container hover:bg-md-surface-container-high p-5 shape-morph relative overflow-hidden select-none"
-            >
-              <Ripple />
-              <div className="flex items-center gap-3 mb-4">
-                <span className={`flex h-10 w-10 items-center justify-center rounded-xl group-hover:rounded-[20px] shape-morph ${iconStyle}`}>
-                  <Icon className="w-5 h-5" />
+        <p className="text-sm text-fg-muted">
+          Core stack and tools I work with.
+        </p>
+      </div>
+
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {technologies.map(({ category, items, icon: Icon }) => (
+          <div
+            key={category}
+            className="rounded-2xl bg-surface hover:bg-surface-subtle border border-border p-4 sm:p-5 transition-colors"
+          >
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-subtle border border-border text-fg">
+                <Icon className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <h3 className="text-sm font-semibold text-fg">
+                {category}
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {items.map((name) => (
+                <span
+                  key={name}
+                  className="rounded-lg px-2.5 py-1 text-xs font-medium bg-surface-subtle text-fg-muted border border-border"
+                >
+                  {name}
                 </span>
-                <h3 className="text-base type-title capitalize text-md-on-surface">
-                  {category}
-                </h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {items.map((name) => (
-                  <span
-                    key={name}
-                    className={`rounded-m3-sm hover:rounded-m3-md px-3.5 py-1.5 text-xs font-semibold select-none shape-morph active:scale-95 ${chipStyle}`}
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
-});
+}

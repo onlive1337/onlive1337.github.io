@@ -3,7 +3,6 @@ import {
   Hct,
   QuantizerCelebi,
   Score,
-  SchemeExpressive,
   argbFromRgb,
   hexFromArgb,
 } from '@material/material-color-utilities';
@@ -91,41 +90,43 @@ export async function extractSeedColors(imageUrl: string): Promise<AlbumSeedColo
 export function buildAlbumCardStyle(seeds: AlbumSeedColors, isDark: boolean): CSSProperties {
   const primaryHct = Hct.fromInt(seeds.primary);
   const secondaryHct = Hct.fromInt(seeds.secondary);
-  const scheme = new SchemeExpressive(primaryHct, isDark, 0.0, '2025', 'phone');
 
   const bgStart = isDark
     ? hexFromArgb(
-        Hct.from(primaryHct.hue, Math.min(Math.max(primaryHct.chroma * 0.45, 10), 28), 16).toInt()
+        Hct.from(primaryHct.hue, Math.min(Math.max(primaryHct.chroma * 0.45, 10), 30), 16).toInt()
       )
     : hexFromArgb(
-        Hct.from(primaryHct.hue, Math.min(Math.max(primaryHct.chroma * 0.32, 8), 22), 95).toInt()
+        Hct.from(primaryHct.hue, Math.min(Math.max(primaryHct.chroma * 0.3, 6), 20), 95).toInt()
       );
 
   const bgEnd = isDark
     ? hexFromArgb(
-        Hct.from(secondaryHct.hue, Math.min(Math.max(secondaryHct.chroma * 0.35, 8), 22), 11).toInt()
+        Hct.from(secondaryHct.hue, Math.min(Math.max(secondaryHct.chroma * 0.32, 6), 22), 10).toInt()
       )
     : hexFromArgb(
-        Hct.from(secondaryHct.hue, Math.min(Math.max(secondaryHct.chroma * 0.28, 6), 18), 91).toInt()
+        Hct.from(secondaryHct.hue, Math.min(Math.max(secondaryHct.chroma * 0.25, 4), 16), 91).toInt()
       );
 
   const border = isDark
-    ? hexFromArgb(Hct.from(primaryHct.hue, Math.min(primaryHct.chroma * 0.3, 18), 28).toInt())
-    : hexFromArgb(Hct.from(primaryHct.hue, Math.min(primaryHct.chroma * 0.26, 16), 84).toInt());
+    ? hexFromArgb(Hct.from(primaryHct.hue, Math.min(primaryHct.chroma * 0.28, 16), 26).toInt())
+    : hexFromArgb(Hct.from(primaryHct.hue, Math.min(primaryHct.chroma * 0.22, 14), 85).toInt());
 
-  const onSurface = hexFromArgb(scheme.onSurface);
-  const onSurfaceVariant = hexFromArgb(scheme.onSurfaceVariant);
+  const title = isDark ? '#f4f4f5' : '#18181b';
+  const artist = isDark
+    ? hexFromArgb(Hct.from(primaryHct.hue, Math.min(primaryHct.chroma * 0.14, 10), 74).toInt())
+    : hexFromArgb(Hct.from(primaryHct.hue, Math.min(primaryHct.chroma * 0.12, 8), 38).toInt());
+  const fill = isDark ? '#e4e4e7' : '#27272a';
+  const thumb = isDark ? '#ffffff' : '#18181b';
 
   return {
     '--np-bg-start': bgStart,
     '--np-bg-end': bgEnd,
     '--np-border': border,
-    '--np-title': onSurface,
-    '--np-artist': onSurfaceVariant,
-    '--np-time': onSurfaceVariant,
-    '--np-track': isDark ? `${onSurface}29` : `${onSurface}1f`,
-    '--np-fill': hexFromArgb(scheme.primary),
-    '--np-thumb': onSurface,
-    '--np-ripple': onSurface,
+    '--np-title': title,
+    '--np-artist': artist,
+    '--np-time': artist,
+    '--np-track': isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.12)',
+    '--np-fill': fill,
+    '--np-thumb': thumb,
   } as CSSProperties;
 }

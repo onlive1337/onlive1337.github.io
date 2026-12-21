@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { Music, Volume2 } from 'lucide-react';
 import { useMusic } from '@/hooks/use-music';
-import { Ripple } from "@/components/ui/Ripple";
 import { MusicLinksDialog } from "@/components/ui/MusicLinksDialog";
 import {
   buildAlbumCardStyle,
@@ -31,14 +30,14 @@ const AlbumCover = memo(function AlbumCover({
 
   if (!hasValidCover || !coverUrl) {
     return (
-      <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 bg-md-surface-container-highest/80 rounded-m3-md flex items-center justify-center shadow-sm">
-        <Music className="h-9 w-9 text-md-on-surface-variant" />
+      <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 bg-surface-subtle border border-border rounded-xl flex items-center justify-center shadow-sm">
+        <Music className="h-8 w-8 text-fg-muted" />
       </div>
     );
   }
 
   return (
-    <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 shadow-md rounded-m3-md group-hover:rounded-m3-lg shape-morph overflow-hidden">
+    <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 shadow-md rounded-xl overflow-hidden border border-black/10 dark:border-white/10">
       <Image
         src={coverUrl}
         alt={alt}
@@ -90,14 +89,14 @@ function TrackProgress({
     <div className="space-y-1.5">
       <div
         className="flex items-center justify-between font-mono tabular-nums text-[11px] font-medium leading-none"
-        style={{ color: 'var(--np-time, var(--md-sys-color-on-surface-variant))' }}
+        style={{ color: 'var(--np-time, var(--app-fg-muted))' }}
       >
         <span>{formatDuration(elapsed)}</span>
         <span>{formatDuration(duration)}</span>
       </div>
       <div className="relative flex items-center">
         <progress
-          className="m3-music-progress"
+          className="music-progress"
           value={elapsed}
           max={duration}
           aria-label="Track playback progress"
@@ -108,7 +107,7 @@ function TrackProgress({
           style={{
             left: `clamp(5px, ${percent}%, calc(100% - 5px))`,
             transform: 'translate(-50%, -50%)',
-            backgroundColor: 'var(--np-thumb, var(--md-sys-color-on-surface))',
+            backgroundColor: 'var(--np-thumb, var(--app-fg))',
           }}
         />
       </div>
@@ -144,20 +143,20 @@ export const NowPlaying = memo(function NowPlaying() {
 
   if (isLoading) {
     return (
-      <div className="p-3.5 sm:p-4 rounded-m3-xl bg-md-surface-container h-full flex items-center">
+      <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-border">
         <div className="animate-pulse flex items-center gap-4 w-full">
-          <div className="h-22 w-22 sm:h-24 sm:w-24 bg-md-surface-container-highest rounded-m3-md shrink-0" />
+          <div className="h-22 w-22 sm:h-24 sm:w-24 bg-surface-subtle rounded-xl shrink-0" />
           <div className="flex-1 space-y-3">
             <div className="space-y-1.5">
-              <div className="h-3.5 bg-md-surface-container-highest rounded-full w-1/3" />
-              <div className="h-5 bg-md-surface-container-highest rounded-full w-3/4" />
+              <div className="h-3.5 bg-surface-subtle rounded-full w-1/3" />
+              <div className="h-5 bg-surface-subtle rounded-full w-3/4" />
             </div>
             <div className="space-y-1.5 pt-2">
               <div className="flex justify-between">
-                <div className="h-3 bg-md-surface-container-highest rounded-full w-9" />
-                <div className="h-3 bg-md-surface-container-highest rounded-full w-9" />
+                <div className="h-3 bg-surface-subtle rounded-full w-9" />
+                <div className="h-3 bg-surface-subtle rounded-full w-9" />
               </div>
-              <div className="h-1.5 bg-md-surface-container-highest rounded-full w-full" />
+              <div className="h-1.5 bg-surface-subtle rounded-full w-full" />
             </div>
           </div>
         </div>
@@ -167,20 +166,20 @@ export const NowPlaying = memo(function NowPlaying() {
 
   if (error || !data?.isPlaying) {
     return (
-      <div className="p-3.5 sm:p-4 rounded-m3-xl bg-md-surface-container select-none h-full flex items-center">
+      <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-border select-none">
         <div className="flex items-center gap-4 w-full">
-          <div className="h-22 w-22 sm:h-24 sm:w-24 shrink-0 bg-md-surface-container-highest rounded-m3-md flex items-center justify-center">
-            <Music className="h-9 w-9 text-md-on-surface-variant" />
+          <div className="h-22 w-22 sm:h-24 sm:w-24 shrink-0 bg-surface-subtle border border-border rounded-xl flex items-center justify-center">
+            <Music className="h-8 w-8 text-fg-muted" />
           </div>
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-md-surface-container-highest text-md-on-surface-variant">
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-fg-muted">
               <Volume2 className="w-3.5 h-3.5" />
-              Now Playing
-            </span>
-            <p className="type-title text-md-on-surface text-base sm:text-lg">
+              <span>music</span>
+            </div>
+            <p className="text-base sm:text-lg font-semibold text-fg leading-snug">
               {error ? 'Data unavailable' : 'Not Playing'}
             </p>
-            <p className="text-md-on-surface-variant text-xs font-medium">
+            <p className="text-fg-muted text-xs">
               {error ? "Music information couldn't be loaded" : 'Music is currently paused'}
             </p>
           </div>
@@ -207,11 +206,10 @@ export const NowPlaying = memo(function NowPlaying() {
         style={{
           ...albumStyle,
           backgroundImage:
-            'linear-gradient(135deg, var(--np-bg-start, var(--md-sys-color-secondary-container)), var(--np-bg-end, var(--md-sys-color-surface-container-high)))',
-          borderColor:
-            'var(--np-border, color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent))',
+            'linear-gradient(135deg, var(--np-bg-start, var(--app-surface)), var(--np-bg-end, var(--app-surface-subtle)))',
+          borderColor: 'var(--np-border, var(--app-border))',
         }}
-        className="group relative flex h-full w-full items-center gap-4 text-left cursor-pointer rounded-m3-xl hover:rounded-m3-2xl active:rounded-m3-lg p-3.5 sm:p-4 shape-morph overflow-hidden select-none border shadow-sm hover:shadow-md"
+        className="group relative flex w-full items-center gap-4 text-left cursor-pointer rounded-2xl p-3.5 sm:p-4 overflow-hidden select-none border shadow-sm hover:shadow-md transition-all duration-300"
       >
         {needsAmbientFallback && albumImageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -219,11 +217,9 @@ export const NowPlaying = memo(function NowPlaying() {
             src={albumImageUrl}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-150 object-cover blur-3xl saturate-150 opacity-25 dark:opacity-35"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-150 object-cover blur-3xl saturate-150 opacity-20 dark:opacity-30"
           />
         )}
-
-        <Ripple color="var(--np-ripple, var(--md-sys-color-on-surface))" />
 
         <div className="relative z-10 flex w-full items-center gap-4 min-w-0">
           <AlbumCover
@@ -235,13 +231,13 @@ export const NowPlaying = memo(function NowPlaying() {
             <div className="space-y-0.5 min-w-0">
               <p
                 className="text-xs sm:text-sm font-medium truncate"
-                style={{ color: 'var(--np-artist, var(--md-sys-color-on-surface-variant))' }}
+                style={{ color: 'var(--np-artist, var(--app-fg-muted))' }}
               >
                 {data.artists || 'Unknown artist'}
               </p>
               <h3
-                className="type-title text-base sm:text-lg truncate leading-snug"
-                style={{ color: 'var(--np-title, var(--md-sys-color-on-surface))' }}
+                className="text-base sm:text-lg font-bold tracking-tight truncate leading-snug"
+                style={{ color: 'var(--np-title, var(--app-fg))' }}
               >
                 {data.name}
               </h3>
@@ -257,8 +253,8 @@ export const NowPlaying = memo(function NowPlaying() {
               />
             ) : (
               <p
-                className="text-[11px] font-medium opacity-80"
-                style={{ color: 'var(--np-time, var(--md-sys-color-on-surface-variant))' }}
+                className="text-[11px] font-mono opacity-80"
+                style={{ color: 'var(--np-time, var(--app-fg-muted))' }}
               >
                 Playing on {data.platform || 'Koito'}
               </p>

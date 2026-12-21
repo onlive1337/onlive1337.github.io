@@ -3,9 +3,8 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
-import { Ripple } from "@/components/ui/Ripple"
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   const [mounted, setMounted] = useState(false)
   const { resolvedTheme, setTheme } = useTheme()
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -19,11 +18,13 @@ export function ThemeToggle() {
 
   const toggleTheme = useCallback(() => {
     const next = isDark ? 'light' : 'dark'
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const targetTheme = (next === 'dark') === systemPrefersDark ? 'system' : next
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (!document.startViewTransition || prefersReducedMotion) {
-      setTheme(next)
+      setTheme(targetTheme)
       return
     }
 
@@ -42,7 +43,7 @@ export function ThemeToggle() {
     root.classList.add('theme-vt')
 
     const transition = document.startViewTransition(() => {
-      flushSync(() => setTheme(next))
+      flushSync(() => setTheme(targetTheme))
     })
 
     transition.finished.finally(() => {
@@ -50,30 +51,37 @@ export function ThemeToggle() {
     })
   }, [isDark, setTheme])
 
-  if (!mounted) return <div className="w-full h-full" />
+  if (!mounted) {
+    return (
+      <div
+        className={`h-9 w-9 shrink-0 rounded-full bg-surface border border-border ${className}`}
+        aria-hidden="true"
+      />
+    )
+  }
 
   return (
     <button
       ref={buttonRef}
+      type="button"
       onClick={toggleTheme}
-      className="relative inline-flex h-full w-full items-center justify-center text-current focus-visible:ring-2 focus-visible:ring-md-primary outline-none select-none cursor-pointer"
-      aria-label="Toggle theme"
+      className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface hover:bg-surface-subtle border border-border text-fg transition-colors focus-visible:ring-2 focus-visible:ring-border-strong outline-none select-none cursor-pointer ${className}`}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      <Ripple color="currentColor" />
-      <div className="relative h-6 w-6 overflow-hidden pointer-events-none">
+      <div className="relative h-4 w-4 overflow-hidden pointer-events-none">
         <Sun
-          className={`absolute h-6 w-6 transform transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-            ${isDark
+          className={`absolute inset-0 h-4 w-4 transform transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isDark
               ? 'translate-y-0 rotate-0 opacity-100'
               : 'translate-y-full rotate-90 opacity-0'
-            }`}
+          }`}
         />
         <Moon
-          className={`absolute h-6 w-6 transform transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-            ${isDark
+          className={`absolute inset-0 h-4 w-4 transform transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isDark
               ? '-translate-y-full -rotate-90 opacity-0'
               : 'translate-y-0 rotate-0 opacity-100'
-            }`}
+          }`}
         />
       </div>
     </button>

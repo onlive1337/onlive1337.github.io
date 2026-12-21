@@ -1,16 +1,20 @@
-import type { Metadata } from "next"
-import { Inter, Roboto_Flex } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Inter, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { Background } from "@/components/Background"
+import { Navigation } from "@/components/layout/Navigation"
 import "./globals.css"
 import React from "react";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const robotoFlex = Roboto_Flex({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-roboto-flex",
-  axes: ["wdth", "GRAD", "opsz"],
+  variable: "--font-jetbrains-mono",
 })
+
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://onswix.me'),
@@ -55,14 +59,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${robotoFlex.variable} antialiased`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem={true}
         >
           <Background />
-          <div className="min-h-screen bg-md-background text-md-on-background">
+          <Navigation />
+          <div className="min-h-screen text-fg">
             {children}
           </div>
         </ThemeProvider>

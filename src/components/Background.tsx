@@ -5,11 +5,11 @@ export const Background = memo(function Background() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 -z-10 overflow-hidden bg-md-background contain-[paint] print:hidden"
-    >
-      <div className="bg-blob bg-blob-1" />
-      <div className="bg-blob bg-blob-2" />
-      <div className="bg-blob bg-blob-3" />
-    </div>
+      className="fixed inset-0 -z-10 pointer-events-none bg-bg print:hidden"
+      style={{
+        backgroundImage: 'radial-gradient(var(--dot-grid-color) 1.25px, transparent 1.25px)',
+        backgroundSize: '20px 20px',
+      }}
+    />
   );
 });

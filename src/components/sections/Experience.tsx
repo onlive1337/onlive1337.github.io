@@ -1,93 +1,95 @@
 "use client";
-import { memo } from "react";
-import { Briefcase, GraduationCap, Calendar } from "lucide-react";
-import { Ripple } from "@/components/ui/Ripple";
+import { Briefcase, Calendar, GraduationCap } from "lucide-react";
 import { JOBS, EDUCATION } from "@/data/profile";
 
-export const Experience = memo(function Experience() {
-    return (
-        <section id="experience" className="py-12 scroll-mt-24">
-            <div className="container mx-auto px-4 max-w-4xl">
-                <h2 className="mb-8 text-center type-headline text-md-on-background">
-                    Experience
-                </h2>
+export function Experience() {
+  return (
+    <section aria-labelledby="experience-heading" className="space-y-8">
+      <div className="space-y-1">
+        <h1
+          id="experience-heading"
+          className="text-2xl sm:text-3xl font-bold tracking-tight text-fg"
+        >
+          Experience
+        </h1>
+        <p className="text-sm text-fg-muted">
+          Work history and education.
+        </p>
+      </div>
 
-                <div className="max-w-3xl mx-auto space-y-8">
-                    {/* Work Experience — Android 16 Segmented List */}
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-2.5 px-2">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-md-primary-container text-md-on-primary-container">
-                                <Briefcase className="w-4 h-4" />
-                            </span>
-                            <h3 className="text-base type-title text-md-on-background">
-                                Work Experience
-                            </h3>
-                        </div>
+      {/* Work Experience */}
+      <div className="space-y-3">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-fg-muted">
+          <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
+          <h2>Work</h2>
+        </div>
 
-                        <div className="flex flex-col gap-1">
-                            {JOBS.map((job) => (
-                                <div
-                                    key={`${job.company}-${job.title}`}
-                                    className="group m3-segmented-item bg-md-surface-container hover:bg-md-surface-container-high p-5 sm:p-6 relative overflow-hidden select-none"
-                                >
-                                    <Ripple />
-                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                        <div className="space-y-1.5">
-                                            <h4 className="text-base sm:text-lg type-title text-md-on-surface group-hover:text-md-primary">
-                                                {job.title}
-                                            </h4>
-                                            <div className="flex items-center flex-wrap gap-2 text-xs">
-                                                <span className="font-bold text-md-on-surface-variant">
-                                                    {job.company}
-                                                </span>
-                                                {job.type && (
-                                                    <span className={`px-2.5 py-0.5 rounded-full font-semibold ${job.badgeStyle}`}>
-                                                        {job.type}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </div>
-                                        <div className="inline-flex items-center gap-1.5 text-xs bg-md-surface-container-highest text-md-on-surface-variant px-3 py-1.5 rounded-full font-medium shrink-0 self-start sm:self-center">
-                                            <Calendar className="w-3.5 h-3.5 text-md-primary" />
-                                            {job.period}
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Education */}
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-2.5 px-2">
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-md-secondary-container text-md-on-secondary-container">
-                                <GraduationCap className="w-4 h-4" />
-                            </span>
-                            <h3 className="text-base type-title text-md-on-background">
-                                Education
-                            </h3>
-                        </div>
-
-                        <div className="group rounded-m3-xl hover:rounded-m3-2xl active:rounded-m3-lg bg-md-surface-container hover:bg-md-surface-container-high p-5 sm:p-6 shape-morph relative overflow-hidden select-none">
-                            <Ripple />
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                <div className="space-y-1.5">
-                                    <h4 className="text-base sm:text-lg type-title text-md-on-surface group-hover:text-md-secondary">
-                                        {EDUCATION.title}
-                                    </h4>
-                                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${EDUCATION.badgeStyle}`}>
-                                        {EDUCATION.place}
-                                    </span>
-                                </div>
-                                <div className="inline-flex items-center gap-1.5 text-xs bg-md-surface-container-highest text-md-on-surface-variant px-3 py-1.5 rounded-full font-medium shrink-0 self-start sm:self-center">
-                                    <Calendar className="w-3.5 h-3.5 text-md-secondary" />
-                                    {EDUCATION.period}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <div className="space-y-2.5">
+          {JOBS.map((job) => (
+            <div
+              key={`${job.company}-${job.title}`}
+              className="rounded-2xl bg-surface hover:bg-surface-subtle border border-border p-5 sm:p-6 transition-colors"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div className="space-y-1">
+                  <h3 className="text-base sm:text-lg font-semibold text-fg leading-snug">
+                    {job.title}
+                  </h3>
+                  <div className="flex items-center flex-wrap gap-2 text-xs">
+                    <span className="font-semibold text-fg-muted">
+                      {job.company}
+                    </span>
+                    {job.type && (
+                      <span className="px-2 py-0.5 rounded-full font-medium bg-surface-subtle text-fg-muted border border-border">
+                        {job.type}
+                      </span>
+                    )}
+                  </div>
                 </div>
+
+                <div className="inline-flex items-center gap-1.5 font-mono text-xs bg-surface-subtle text-fg-muted border border-border px-2.5 py-1 rounded-full shrink-0 self-start sm:self-center">
+                  <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{job.period}</span>
+                </div>
+              </div>
+
+              <ul className="mt-3.5 space-y-1 text-xs sm:text-sm text-fg-muted leading-relaxed">
+                {job.highlights.map((line) => (
+                  <li key={line} className="flex gap-2">
+                    <span className="text-fg-subtle select-none">—</span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-        </section>
-    );
-});
+          ))}
+        </div>
+      </div>
+
+      {/* Education */}
+      <div className="space-y-3">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-fg-muted">
+          <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+          <h2>Education</h2>
+        </div>
+
+        <div className="rounded-2xl bg-surface hover:bg-surface-subtle border border-border p-5 sm:p-6 transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div className="space-y-1">
+              <h3 className="text-base sm:text-lg font-semibold text-fg leading-snug">
+                {EDUCATION.title}
+              </h3>
+              <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-surface-subtle text-fg-muted border border-border">
+                {EDUCATION.place}
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 font-mono text-xs bg-surface-subtle text-fg-muted border border-border px-2.5 py-1 rounded-full shrink-0 self-start sm:self-center">
+              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{EDUCATION.period}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

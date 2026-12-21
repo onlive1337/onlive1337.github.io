@@ -1,23 +1,22 @@
 # Personal Portfolio Website
 
-Personal portfolio website built with Next.js 16 (`output: 'export'`, `typedRoutes`, React Compiler), React 19, Tailwind CSS v4, Framer Motion, and Material You 3 Expressive dynamic theming, deployed to GitHub Pages at [onswix.me](https://onswix.me).
+Minimalist monochrome personal portfolio built with Next.js 16 (`output: 'export'`, `typedRoutes`, React Compiler), React 19, Tailwind CSS v4, and Framer Motion, deployed to GitHub Pages at [onswix.me](https://onswix.me).
 
 ## ✨ Features
 
-- **Material You 3 Expressive Theme:** Runtime CSS-variable scheme generated via `@material/material-color-utilities` with View Transitions dark/light switching and `prefers-reduced-motion` support.
-- **Live Integrations** (fetched client-side from `https://api.onswix.me/api` via SWR):
-  - **Discord** presence status indicator on the avatar
-  - **Koito** now-playing track widget with album artwork fallback
-  - **Steam** current or recent gaming activity
-  - **GitHub** pinned repositories
-- **Printable Vector Resume (`/resume`):** A4 resume view with native `@media print` vector PDF export (`window.print()`).
+- **Monochrome Light & Dark Themes:** Pure dark/light surface palette with dot-grid backdrop, system-aware `color-scheme` / `light-dark()`, and circular View Transitions toggle.
+- **Passport-Style Homepage (`/`):** Compact ID card with topographic background, postal stamp, tilted social stickers, live Discord status, and dynamic cover-tinted **Koito** (with live progress bar + multi-platform `<dialog>`) and **Steam** cards.
+- **Dedicated Pages:**
+  - `/experience` — work history, education, and tech stack
+  - `/portfolio` — pinned GitHub repositories
+  - `/resume` — printable A4 resume with native `@media print` vector PDF export (`window.print()`)
 - **SEO:** Open Graph / Twitter metadata, `robots.txt`, and `sitemap.xml` generated statically.
 
 ## 🛠️ Tech Stack
 
 - **Framework:** Next.js 16 (`next.config.ts` with `output: 'export'`, `typedRoutes: true`, `reactCompiler: true`), React 19, TypeScript
-- **Styling & Motion:** Tailwind CSS v4, `@material/material-color-utilities`, `@material/web` (`md-ripple`), Framer Motion
-- **Data Fetching:** SWR with timeout/retry fetch wrapper (`src/utils/api.ts`)
+- **Styling & Motion:** Tailwind CSS v4, `@material/material-color-utilities` (cover tint extraction only), Framer Motion
+- **Data Fetching:** SWR polling `https://api.onswix.me/api` via `src/utils/api.ts`
 
 ## 🚀 Local Development
 

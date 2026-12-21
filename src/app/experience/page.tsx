@@ -5,7 +5,7 @@ import { InitialFadeIn } from '@/utils/Animations';
 
 export const metadata: Metadata = {
   title: 'Experience',
-  description: 'Work experience, education, and tech stack of Bobur Xamidov (onlive).',
+  description: 'Work experience, education, and tech stack of Bobur Xamidov (onswix).',
 };
 
 export default function ExperiencePage() {

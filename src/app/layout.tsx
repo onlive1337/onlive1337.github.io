@@ -19,32 +19,32 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://onswix.me'),
   title: {
-    default: "onlive - Full Stack Developer",
-    template: "%s | onlive",
+    default: "onswix — Bobur Xamidov",
+    template: "%s | onswix",
   },
-  description: "Personal portfolio website of Bobur Xamidov (onlive) — Full Stack Developer.",
+  description: "Bobur Xamidov (onswix) — Full Stack Developer & Tech Support Engineer from Tashkent.",
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
     url: 'https://onswix.me',
-    siteName: 'onlive',
-    title: "onlive - Full Stack Developer",
-    description: "Personal portfolio website of Bobur Xamidov (onlive) — Full Stack Developer.",
+    siteName: 'onswix',
+    title: "onswix — Bobur Xamidov",
+    description: "Bobur Xamidov (onswix) — Full Stack Developer & Tech Support Engineer from Tashkent.",
     images: [
       {
         url: '/favicon.png',
         width: 512,
         height: 512,
-        alt: 'onlive',
+        alt: 'onswix',
       },
     ],
   },
   twitter: {
     card: 'summary',
-    title: "onlive - Full Stack Developer",
-    description: "Personal portfolio website of Bobur Xamidov (onlive) — Full Stack Developer.",
+    title: "onswix — Bobur Xamidov",
+    description: "Bobur Xamidov (onswix) — Full Stack Developer & Tech Support Engineer from Tashkent.",
     images: ['/favicon.png'],
   },
   icons: {

@@ -4,7 +4,7 @@ import { InitialFadeIn } from '@/utils/Animations';
 
 export const metadata: Metadata = {
   title: 'Portfolio',
-  description: 'Pinned GitHub repositories and open-source work by Bobur Xamidov (onlive).',
+  description: 'Pinned GitHub repositories and open-source work by Bobur Xamidov (onswix).',
 };
 
 export default function PortfolioPage() {

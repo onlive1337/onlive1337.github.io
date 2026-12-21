@@ -22,7 +22,7 @@ Because the site is a static export, **all real-time data (Koito music, Steam, D
 ### Routing & Layout
 
 - `src/app/layout.tsx` renders `ThemeProvider`, dot-grid `Background`, and persistent `Navigation` (`/` · `/experience` · `/portfolio` · `/resume`).
-- `/` (`src/app/page.tsx`) is a compact single-column page featuring the passport-style `Hero` card plus stacked `NowPlaying` (Koito) and `Gaming` (Steam) cards tinted dynamically from their artwork.
+- `/` (`src/app/page.tsx`) is a compact single-column page featuring the `onswix` Dev / System Status Card (`Hero`) plus stacked `NowPlaying` (Koito) and `Gaming` (Steam) cards tinted dynamically from their artwork.
 - `/experience` (`src/app/experience/page.tsx`) renders `Experience` and `Technologies`.
 - `/portfolio` (`src/app/portfolio/page.tsx`) renders pinned GitHub repos from `GET /api/github`.
 - `/resume` (`src/app/resume/page.tsx` → `src/components/Resume.tsx`) renders a printable A4 resume using native `@media print` + `window.print()`, sharing data from `src/data/profile.ts`.

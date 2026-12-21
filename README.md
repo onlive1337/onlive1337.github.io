@@ -5,7 +5,7 @@ Minimalist monochrome personal portfolio built with Next.js 16 (`output: 'export
 ## ✨ Features
 
 - **Monochrome Light & Dark Themes:** Pure dark/light surface palette with dot-grid backdrop, system-aware `color-scheme` / `light-dark()`, and circular View Transitions toggle.
-- **Passport-Style Homepage (`/`):** Compact ID card with topographic background, postal stamp, tilted social stickers, live Discord status, and dynamic cover-tinted **Koito** (with live progress bar + multi-platform `<dialog>`) and **Steam** cards.
+- **Dev / System Status Homepage (`/`):** Compact engineering-style profile card with live Discord status, Tashkent clock (`UTC+5`), work/study/base grid, brand-tinted social bar, and dynamic cover-tinted **Koito** (with live progress bar + multi-platform `<dialog>`) and **Steam** cards.
 - **Dedicated Pages:**
   - `/experience` — work history, education, and tech stack
   - `/portfolio` — pinned GitHub repositories

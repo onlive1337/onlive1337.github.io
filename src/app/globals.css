@@ -487,3 +487,40 @@ dialog.m3-dialog[open]:where(:not([data-closing])) {
     transition-duration: 0.1s;
   }
 }
+
+/* Native <progress> for Now Playing card */
+progress.m3-music-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--np-track, color-mix(in srgb, var(--md-sys-color-on-surface-variant) 24%, transparent));
+}
+
+progress.m3-music-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.m3-music-progress::-webkit-progress-value {
+  background: var(--np-fill, var(--md-sys-color-primary));
+  border-radius: 9999px;
+  transition: inline-size 0.9s linear;
+}
+
+progress.m3-music-progress::-moz-progress-bar {
+  background: var(--np-fill, var(--md-sys-color-primary));
+  border-radius: 9999px;
+  transition: inline-size 0.9s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.m3-music-progress::-webkit-progress-value {
+    transition: none;
+  }
+  progress.m3-music-progress::-moz-progress-bar {
+    transition: none;
+  }
+}

@@ -2,14 +2,23 @@ import useSWR from 'swr';
 import { fetchFromAPIWithMeta, FetchResult } from '@/utils/api';
 import { KoitoData } from '@/types';
 
-interface PlayableMedia {
+export interface PlayableMedia {
     isPlaying: boolean;
+    id?: number;
     name?: string;
     artists?: string;
     album?: string;
     albumImageUrl?: string;
     url?: string;
     platform?: string;
+    duration?: number;
+    startedAt?: number;
+    serverTime?: number;
+    fetchedAt?: number;
+}
+
+interface MusicFetchResult extends FetchResult<KoitoData> {
+    fetchedAt: number;
 }
 
 interface MusicState {
@@ -18,8 +27,12 @@ interface MusicState {
     isError: Error | undefined;
 }
 
-const fetcher = async (url: string): Promise<FetchResult<KoitoData>> => {
-    return fetchFromAPIWithMeta<KoitoData>(url);
+const fetcher = async (url: string): Promise<MusicFetchResult> => {
+    const result = await fetchFromAPIWithMeta<KoitoData>(url);
+    return {
+        ...result,
+        fetchedAt: Date.now(),
+    };
 };
 
 export function useMusic(): MusicState {
@@ -35,12 +48,17 @@ export function useMusic(): MusicState {
 
     const raw = data?.data;
     const musicData: PlayableMedia | null = raw && raw.isPlaying && raw.name ? {
+        id: raw.id,
         name: raw.name,
         artists: raw.artist,
         albumImageUrl: raw.albumImageUrl || undefined,
         url: raw.url,
         isPlaying: true,
         platform: 'Koito',
+        duration: raw.duration,
+        startedAt: raw.startedAt,
+        serverTime: raw.serverTime,
+        fetchedAt: data.fetchedAt,
     } : null;
 
     return {

@@ -28,4 +28,5 @@ export interface KoitoData {
   url?: string;
   duration?: number;
   startedAt?: number;
+  serverTime?: number;
 }

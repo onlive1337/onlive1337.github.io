@@ -67,7 +67,7 @@ export default function RootLayout({
         >
           <Background />
           <Navigation />
-          <div className="min-h-screen text-fg">
+          <div className="relative z-10 min-h-screen text-fg">
             {children}
           </div>
         </ThemeProvider>

@@ -124,14 +124,16 @@
     --app-accent-fg: var(--app-accent-fg-dark);
   }
 
-  html,
-  body {
+  html {
     min-height: 100dvh;
     background-color: var(--app-bg);
     color: var(--app-fg);
   }
 
   body {
+    min-height: 100dvh;
+    background-color: transparent;
+    color: var(--app-fg);
     font-family: var(--font-sans);
     overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;

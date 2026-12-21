@@ -4,7 +4,7 @@ import { memo, useEffect, useRef } from 'react';
 const CELL = 24;
 const BUCKETS = 16;
 const MAJOR_STRIDE = 4;
-const MAJOR_CROSS_THRESHOLD = 0.24;
+const MAJOR_CROSS_THRESHOLD = 0.2;
 const CURSOR_RADIUS = 175;
 const MAX_RIPPLES = 3;
 const RIPPLE_MAX_RADIUS = 260;
@@ -16,8 +16,8 @@ const DARK_FILL_LUT = Array.from({ length: BUCKETS }, (_, i) => {
   const u = i / (BUCKETS - 1);
   const a =
     u <= 0.45
-      ? 0.032 + (u / 0.45) * (0.165 - 0.032)
-      : 0.165 + ((u - 0.45) / 0.55) * (0.38 - 0.165);
+      ? 0.06 + (u / 0.45) * (0.22 - 0.06)
+      : 0.22 + ((u - 0.45) / 0.55) * (0.48 - 0.22);
   return `rgba(255,255,255,${a.toFixed(3)})`;
 });
 
@@ -25,8 +25,8 @@ const LIGHT_FILL_LUT = Array.from({ length: BUCKETS }, (_, i) => {
   const u = i / (BUCKETS - 1);
   const a =
     u <= 0.45
-      ? 0.042 + (u / 0.45) * (0.18 - 0.042)
-      : 0.18 + ((u - 0.45) / 0.55) * (0.4 - 0.18);
+      ? 0.07 + (u / 0.45) * (0.24 - 0.07)
+      : 0.24 + ((u - 0.45) / 0.55) * (0.5 - 0.24);
   return `rgba(24,24,27,${a.toFixed(3)})`;
 });
 
@@ -205,13 +205,13 @@ export const Background = memo(function Background() {
             cb.xs[idx] = Math.round(x) + 0.5;
             cb.ys[idx] = Math.round(y) + 0.5;
             const armNorm = Math.min(1, (v - MAJOR_CROSS_THRESHOLD) / (1 - MAJOR_CROSS_THRESHOLD));
-            cb.arms[idx] = 1.8 + armNorm * 2.2;
+            cb.arms[idx] = 2.2 + armNorm * 2.3;
           } else {
             const db = dotBuckets[bi];
             const idx = db.count++;
             db.xs[idx] = x;
             db.ys[idx] = y;
-            db.rs[idx] = 0.95 + v * 0.85;
+            db.rs[idx] = 1.1 + v * 0.9;
           }
         }
       }
@@ -446,7 +446,7 @@ export const Background = memo(function Background() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 -z-10 pointer-events-none bg-bg overflow-hidden print:hidden"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden print:hidden"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
       <div
@@ -454,7 +454,7 @@ export const Background = memo(function Background() {
         style={{
           background:
             'radial-gradient(ellipse 85% 85% at 50% 50%, transparent 55%, var(--app-bg) 100%)',
-          opacity: 0.45,
+          opacity: 0.35,
         }}
       />
     </div>

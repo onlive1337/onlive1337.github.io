@@ -284,10 +284,27 @@ progress.music-progress::-moz-progress-bar {
 }
 
 @media print {
+  :root,
+  html.light,
+  html.dark {
+    color-scheme: light !important;
+    --app-bg: #ffffff;
+    --app-surface: #ffffff;
+    --app-surface-subtle: #f4f4f5;
+    --app-surface-elevated: #e4e4e7;
+    --app-border: #d4d4d8;
+    --app-border-strong: #d4d4d8;
+    --app-fg: #09090b;
+    --app-fg-muted: #3f3f46;
+    --app-fg-subtle: #71717a;
+    --app-accent: #18181b;
+    --app-accent-fg: #ffffff;
+  }
+
   html,
   body {
     background: #ffffff !important;
-    color: #111827 !important;
+    color: #09090b !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

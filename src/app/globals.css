@@ -45,8 +45,6 @@
     --app-accent-dark: #fafafa;
     --app-accent-fg-light: #fafafa;
     --app-accent-fg-dark: #09090b;
-    --dot-grid-light: rgba(0, 0, 0, 0.085);
-    --dot-grid-dark: rgba(255, 255, 255, 0.065);
 
     /* Fallback defaults for browsers without light-dark() */
     --app-bg: var(--app-bg-light);
@@ -60,7 +58,6 @@
     --app-fg-subtle: var(--app-fg-subtle-light);
     --app-accent: var(--app-accent-light);
     --app-accent-fg: var(--app-accent-fg-light);
-    --dot-grid-color: var(--dot-grid-light);
 
     @media (prefers-color-scheme: dark) {
       --app-bg: var(--app-bg-dark);
@@ -74,7 +71,6 @@
       --app-fg-subtle: var(--app-fg-subtle-dark);
       --app-accent: var(--app-accent-dark);
       --app-accent-fg: var(--app-accent-fg-dark);
-      --dot-grid-color: var(--dot-grid-dark);
     }
 
     @supports (color: light-dark(white, black)) {
@@ -89,7 +85,6 @@
       --app-fg-subtle: light-dark(var(--app-fg-subtle-light), var(--app-fg-subtle-dark));
       --app-accent: light-dark(var(--app-accent-light), var(--app-accent-dark));
       --app-accent-fg: light-dark(var(--app-accent-fg-light), var(--app-accent-fg-dark));
-      --dot-grid-color: light-dark(var(--dot-grid-light), var(--dot-grid-dark));
       scrollbar-color: light-dark(#c4c4c9, #3f3f46) transparent;
     }
 
@@ -112,7 +107,6 @@
     --app-fg-subtle: var(--app-fg-subtle-light);
     --app-accent: var(--app-accent-light);
     --app-accent-fg: var(--app-accent-fg-light);
-    --dot-grid-color: var(--dot-grid-light);
   }
 
   html.dark {
@@ -128,7 +122,6 @@
     --app-fg-subtle: var(--app-fg-subtle-dark);
     --app-accent: var(--app-accent-dark);
     --app-accent-fg: var(--app-accent-fg-dark);
-    --dot-grid-color: var(--dot-grid-dark);
   }
 
   html,

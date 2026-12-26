@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import useSWR from 'swr'
 import {
@@ -12,8 +12,10 @@ import {
   MapPin,
   Moon,
   Sun,
+  type LucideIcon,
 } from 'lucide-react'
 import { InitialFadeIn } from '@/utils/Animations'
+import { CornerTicks } from '@/components/ui/Panel'
 import { fetchFromAPI } from '@/utils/api'
 import Github from '@/components/icons/Github'
 import Telegram from '@/components/icons/Telegram'
@@ -150,6 +152,54 @@ function TashkentClock() {
   );
 }
 
+function InfoTile({
+  icon: Icon,
+  label,
+  title,
+  href,
+  children,
+}: {
+  icon: LucideIcon;
+  label: string;
+  title: string;
+  href?: '/experience';
+  children: ReactNode;
+}) {
+  const className =
+    'group/tile block bg-surface-subtle/50 transition-all duration-200 hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong ' +
+    'max-sm:flex max-sm:items-center max-sm:gap-2 max-sm:px-2.5 max-sm:py-2 max-sm:focus-visible:ring-inset ' +
+    'sm:rounded-xl sm:border sm:border-border sm:px-3.5 sm:py-3 sm:hover:-translate-y-0.5 sm:hover:border-border-strong';
+
+  const content = (
+    <>
+      <div className="flex items-center justify-between gap-2 max-sm:w-14 max-sm:shrink-0 sm:mb-1">
+        <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
+          <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>{label}</span>
+        </span>
+        {href && (
+          <ArrowUpRight
+            className="max-sm:hidden h-3 w-3 text-fg-subtle opacity-0 -translate-x-0.5 translate-y-0.5 transition-all duration-200 group-hover/tile:opacity-100 group-hover/tile:translate-x-0 group-hover/tile:translate-y-0"
+            aria-hidden="true"
+          />
+        )}
+      </div>
+      <p className="shrink-0 text-[13px] sm:text-sm font-semibold text-fg leading-tight">{title}</p>
+      <p className="max-sm:ml-auto max-sm:text-right text-[11px] sm:text-xs text-fg-muted leading-tight sm:mt-0.5">
+        {children}
+      </p>
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  ) : (
+    <div className={className}>{content}</div>
+  );
+}
+
 const spotlightStyle: CSSProperties = {
   background:
     'radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--app-fg) 6%, transparent), transparent 65%)',
@@ -223,11 +273,7 @@ export function Hero() {
               className="absolute inset-0 transition-opacity duration-300"
               style={spotlightStyle}
             />
-            {/* Engineered corner ticks */}
-            <span className="absolute top-2.5 left-2.5 h-2 w-2 border-t border-l border-border-strong/80" />
-            <span className="absolute top-2.5 right-2.5 h-2 w-2 border-t border-r border-border-strong/80" />
-            <span className="absolute bottom-2.5 left-2.5 h-2 w-2 border-b border-l border-border-strong/80" />
-            <span className="absolute bottom-2.5 right-2.5 h-2 w-2 border-b border-r border-border-strong/80" />
+            <CornerTicks />
           </div>
 
           {/* Top system status bar */}
@@ -252,13 +298,13 @@ export function Hero() {
           </div>
 
           {/* Main profile body */}
-          <div className="relative z-10 p-5 sm:p-6 space-y-5">
+          <div className="relative z-10 p-5 sm:p-6 space-y-4 sm:space-y-5">
             <motion.div
               {...itemMotion(0.08)}
-              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5"
+              className="grid grid-cols-[auto_1fr] gap-x-4 sm:gap-x-5 gap-y-3 sm:gap-y-2.5"
             >
               {/* Double-framed avatar */}
-              <div className="group/avatar relative h-22 w-22 sm:h-26 sm:w-26 shrink-0 select-none">
+              <div className="group/avatar relative h-16 w-16 sm:h-26 sm:w-26 sm:row-span-2 sm:self-center select-none">
                 <div className="h-full w-full p-1 rounded-2xl bg-surface-subtle border border-border-strong shadow-sm transition-colors duration-300 group-hover/avatar:border-fg/30">
                   <div className="relative h-full w-full rounded-[12px] overflow-hidden bg-surface-elevated">
                     <Image
@@ -269,91 +315,41 @@ export function Hero() {
                       quality={85}
                       priority
                       className="object-cover w-full h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/avatar:scale-[1.03]"
-                      sizes="(max-width: 640px) 88px, 104px"
+                      sizes="(max-width: 640px) 64px, 104px"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Name & bio */}
-              <div className="min-w-0 flex-1">
+              {/* Name, with the bio below it (full width on phones) */}
+              <div className="min-w-0 self-center sm:self-end">
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg leading-none">
                   onswix
                 </h1>
                 <p className="text-sm font-medium text-fg-muted mt-1">
                   Bobur Xamidov
                 </p>
-                <p className="text-sm text-fg-muted leading-relaxed mt-2.5">
-                  Building full-stack web apps, tinkering with Linux, observability tools, and self-hosting my own services.
-                </p>
               </div>
+              <p className="col-span-2 sm:col-span-1 text-sm text-fg-muted leading-relaxed">
+                Building full-stack web apps, tinkering with Linux, observability tools, and self-hosting my own services.
+              </p>
             </motion.div>
 
-            {/* Tactile system info tiles */}
+            {/* System info: one ruled list on phones, three tiles from sm up */}
             <motion.div
               {...itemMotion(0.16)}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
+              className="max-sm:rounded-xl max-sm:border max-sm:border-border max-sm:divide-y max-sm:divide-border max-sm:overflow-hidden sm:grid sm:grid-cols-3 sm:gap-2.5"
             >
-              <Link
-                href="/experience"
-                className="group/tile rounded-xl border border-border bg-surface-subtle/50 px-3.5 py-3 space-y-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
-                    <Briefcase className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>work</span>
-                  </span>
-                  <ArrowUpRight
-                    className="h-3 w-3 text-fg-subtle opacity-0 -translate-x-0.5 translate-y-0.5 transition-all duration-200 group-hover/tile:opacity-100 group-hover/tile:translate-x-0 group-hover/tile:translate-y-0"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-sm font-semibold text-fg leading-tight">Uzum Bank</p>
-                  <p className="text-xs text-fg-muted leading-tight">Tech Support Engineer</p>
-                </div>
-              </Link>
-
-              <Link
-                href="/experience"
-                className="group/tile rounded-xl border border-border bg-surface-subtle/50 px-3.5 py-3 space-y-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
-                    <GraduationCap className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>study</span>
-                  </span>
-                  <ArrowUpRight
-                    className="h-3 w-3 text-fg-subtle opacity-0 -translate-x-0.5 translate-y-0.5 transition-all duration-200 group-hover/tile:opacity-100 group-hover/tile:translate-x-0 group-hover/tile:translate-y-0"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-sm font-semibold text-fg leading-tight">ITPU</p>
-                  <p className="text-xs text-fg-muted leading-tight">Software Engineering</p>
-                </div>
-              </Link>
-
-              <div className="rounded-xl border border-border bg-surface-subtle/50 px-3.5 py-3 space-y-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-subtle">
-                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-fg-subtle">
-                  <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>base</span>
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-sm font-semibold text-fg leading-tight">Tashkent, UZ</p>
-                  <p className="text-xs text-fg-muted font-mono leading-tight tabular-nums">
-                    41.3°N 69.2°E
-                  </p>
-                </div>
-              </div>
+              <InfoTile icon={Briefcase} label="work" title="Uzum Bank" href="/experience">
+                Tech Support Engineer
+              </InfoTile>
+              <InfoTile icon={GraduationCap} label="study" title="ITPU" href="/experience">
+                Software Engineering
+              </InfoTile>
+              <InfoTile icon={MapPin} label="base" title="Tashkent, UZ">
+                <span className="font-mono tabular-nums">41.3°N 69.2°E</span>
+              </InfoTile>
             </motion.div>
-
-            {/* Subtle coordinate watermark */}
-            <div className="flex justify-end -mt-2" aria-hidden="true">
-              <span className="font-mono text-[10px] tracking-tight text-fg-subtle/50 tabular-nums select-none">
-                41.2995°N 69.2401°E
-              </span>
-            </div>
           </div>
 
           {/* Footer social bar */}

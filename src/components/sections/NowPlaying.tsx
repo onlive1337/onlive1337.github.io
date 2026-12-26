@@ -1,15 +1,11 @@
 "use client"
 import { memo, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useTheme } from 'next-themes';
-import { Music, Volume2 } from 'lucide-react';
-import { useMusic } from '@/hooks/use-music';
+import { Music } from 'lucide-react';
+import { useMusic, type PlayableMedia } from '@/hooks/use-music';
+import { AmbientImage } from '@/components/ui/AmbientImage';
+import { IdleCard } from '@/components/ui/IdleCard';
 import { MusicLinksDialog } from "@/components/ui/MusicLinksDialog";
-import {
-  buildAlbumCardStyle,
-  extractSeedColors,
-  type AlbumSeedColors,
-} from '@/utils/album-theme';
 
 function formatDuration(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
@@ -30,14 +26,14 @@ const AlbumCover = memo(function AlbumCover({
 
   if (!hasValidCover || !coverUrl) {
     return (
-      <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 bg-surface-subtle border border-border rounded-xl flex items-center justify-center shadow-sm">
+      <div className="relative h-24 w-24 sm:h-28 sm:w-28 shrink-0 bg-surface-subtle border border-border rounded-lg flex items-center justify-center shadow-sm">
         <Music className="h-8 w-8 text-fg-muted" />
       </div>
     );
   }
 
   return (
-    <div className="relative h-22 w-22 sm:h-24 sm:w-24 shrink-0 shadow-md rounded-xl overflow-hidden border border-black/10 dark:border-white/10">
+    <div className="relative h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-lg overflow-hidden shadow-[0_1px_4px_rgb(0_0_0/0.25)]">
       <Image
         src={coverUrl}
         alt={alt}
@@ -46,7 +42,7 @@ const AlbumCover = memo(function AlbumCover({
         onError={() => setFailedCoverUrl(coverUrl)}
         className="object-cover absolute inset-0 w-full h-full group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         quality={80}
-        sizes="96px"
+        sizes="112px"
       />
     </div>
   );
@@ -83,69 +79,32 @@ function TrackProgress({
   }, [startedAt, fetchedAt]);
 
   const elapsed = Math.min(duration, Math.max(0, Math.floor(baseElapsed + tickOffset)));
-  const percent = duration > 0 ? Math.min(100, Math.max(0, (elapsed / duration) * 100)) : 0;
 
   return (
     <div className="space-y-1.5">
-      <div
-        className="flex items-center justify-between font-mono tabular-nums text-[11px] font-medium leading-none"
-        style={{ color: 'var(--np-time, var(--app-fg-muted))' }}
-      >
-        <span>{formatDuration(elapsed)}</span>
-        <span>{formatDuration(duration)}</span>
+      <div className="flex items-center justify-between font-mono tabular-nums text-[11px] leading-none">
+        <span className="text-(--np-elapsed)">{formatDuration(elapsed)}</span>
+        <span className="text-(--np-muted)">{formatDuration(duration)}</span>
       </div>
-      <div className="relative flex items-center">
-        <progress
-          className="music-progress"
-          value={elapsed}
-          max={duration}
-          aria-label="Track playback progress"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 h-2.5 w-2.5 rounded-full shadow-sm transition-[left] duration-900 ease-linear"
-          style={{
-            left: `clamp(5px, ${percent}%, calc(100% - 5px))`,
-            transform: 'translate(-50%, -50%)',
-            backgroundColor: 'var(--np-thumb, var(--app-fg))',
-          }}
-        />
-      </div>
+      <progress
+        className="music-progress"
+        value={elapsed}
+        max={duration}
+        aria-label="Track playback progress"
+      />
     </div>
   );
 }
 
-export const NowPlaying = memo(function NowPlaying() {
+function MusicCard({ onOpen }: { onOpen: (track: PlayableMedia) => void }) {
   const { music: data, isLoading, isError: error } = useMusic();
-  const { resolvedTheme } = useTheme();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [themeEntry, setThemeEntry] = useState<{
-    url: string;
-    seeds: AlbumSeedColors | null;
-  } | null>(null);
-
   const albumImageUrl = data?.albumImageUrl;
-
-  useEffect(() => {
-    if (!albumImageUrl) return;
-
-    let cancelled = false;
-    void extractSeedColors(albumImageUrl).then((seeds) => {
-      if (!cancelled) {
-        setThemeEntry({ url: albumImageUrl, seeds });
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [albumImageUrl]);
 
   if (isLoading) {
     return (
-      <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-border">
+      <div className="p-3 sm:p-3.5 rounded-2xl bg-surface border border-border">
         <div className="animate-pulse flex items-center gap-4 w-full">
-          <div className="h-22 w-22 sm:h-24 sm:w-24 bg-surface-subtle rounded-xl shrink-0" />
+          <div className="h-24 w-24 sm:h-28 sm:w-28 bg-surface-subtle rounded-lg shrink-0" />
           <div className="flex-1 space-y-3">
             <div className="space-y-1.5">
               <div className="h-3.5 bg-surface-subtle rounded-full w-1/3" />
@@ -166,109 +125,81 @@ export const NowPlaying = memo(function NowPlaying() {
 
   if (error || !data?.isPlaying) {
     return (
-      <div className="p-3.5 sm:p-4 rounded-2xl bg-surface border border-border select-none">
-        <div className="flex items-center gap-4 w-full">
-          <div className="h-22 w-22 sm:h-24 sm:w-24 shrink-0 bg-surface-subtle border border-border rounded-xl flex items-center justify-center">
-            <Music className="h-8 w-8 text-fg-muted" />
-          </div>
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-fg-muted">
-              <Volume2 className="w-3.5 h-3.5" />
-              <span>music</span>
-            </div>
-            <p className="text-base sm:text-lg font-semibold text-fg leading-snug">
-              {error ? 'Data unavailable' : 'Not Playing'}
-            </p>
-            <p className="text-fg-muted text-xs">
-              {error ? "Music information couldn't be loaded" : 'Music is currently paused'}
-            </p>
-          </div>
-        </div>
-      </div>
+      <IdleCard
+        icon={Music}
+        label="Music"
+        title={error ? 'Data unavailable' : 'Not playing'}
+        caption={error ? "Couldn't load the current track" : 'See listening history'}
+        href="https://music.onswix.me"
+      />
     );
   }
 
-  const isDark = resolvedTheme !== 'light';
-  const activeSeeds =
-    albumImageUrl && themeEntry?.url === albumImageUrl ? themeEntry.seeds : null;
-  const needsAmbientFallback = Boolean(
-    albumImageUrl && themeEntry?.url === albumImageUrl && !themeEntry.seeds
-  );
-  const albumStyle = activeSeeds ? buildAlbumCardStyle(activeSeeds, isDark) : undefined;
   const hasDuration = Boolean(data.duration && data.duration > 0);
   const progressKey = `${data.id ?? data.name ?? ''}-${data.startedAt ?? 0}-${data.fetchedAt ?? 0}`;
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => dialogRef.current?.showModal()}
-        style={{
-          ...albumStyle,
-          backgroundImage:
-            'linear-gradient(135deg, var(--np-bg-start, var(--app-surface)), var(--np-bg-end, var(--app-surface-subtle)))',
-          borderColor: 'var(--np-border, var(--app-border))',
-        }}
-        className="group relative flex w-full items-center gap-4 text-left cursor-pointer rounded-2xl p-3.5 sm:p-4 overflow-hidden select-none border shadow-sm hover:shadow-md transition-all duration-300"
-      >
-        {needsAmbientFallback && albumImageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={albumImageUrl}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-150 object-cover blur-3xl saturate-150 opacity-20 dark:opacity-30"
-          />
-        )}
+    <button
+      type="button"
+      onClick={() => onOpen(data)}
+      className="ambient-card group relative isolate flex w-full items-center text-left cursor-pointer rounded-2xl p-3 sm:p-3.5 overflow-hidden select-none border shadow-sm hover:shadow-md transition-shadow duration-300"
+    >
+      {albumImageUrl && <AmbientImage key={albumImageUrl} src={albumImageUrl} />}
 
-        <div className="relative z-10 flex w-full items-center gap-4 min-w-0">
-          <AlbumCover
-            alt={data.album || data.name || 'Album Art'}
-            coverUrl={albumImageUrl}
-          />
+      <div className="relative z-10 flex w-full items-center gap-4 min-w-0">
+        <AlbumCover
+          alt={data.album || data.name || 'Album Art'}
+          coverUrl={albumImageUrl}
+        />
 
-          <div className="min-w-0 flex-1 flex flex-col justify-between self-stretch py-0.5 gap-2.5">
-            <div className="space-y-0.5 min-w-0">
-              <p
-                className="text-xs sm:text-sm font-medium truncate"
-                style={{ color: 'var(--np-artist, var(--app-fg-muted))' }}
-              >
-                {data.artists || 'Unknown artist'}
-              </p>
-              <h3
-                className="text-base sm:text-lg font-bold tracking-tight truncate leading-snug"
-                style={{ color: 'var(--np-title, var(--app-fg))' }}
-              >
-                {data.name}
-              </h3>
-            </div>
-
-            {hasDuration && data.duration ? (
-              <TrackProgress
-                key={progressKey}
-                duration={data.duration}
-                startedAt={data.startedAt}
-                serverTime={data.serverTime}
-                fetchedAt={data.fetchedAt}
-              />
-            ) : (
-              <p
-                className="text-[11px] font-mono opacity-80"
-                style={{ color: 'var(--np-time, var(--app-fg-muted))' }}
-              >
-                Playing on {data.platform || 'Koito'}
-              </p>
-            )}
+        <div className="min-w-0 flex-1 flex flex-col justify-between self-stretch py-0.5 gap-2.5">
+          <div className="space-y-0.5 min-w-0">
+            <p className="text-sm truncate text-(--np-muted)">
+              {data.artists || 'Unknown artist'}
+            </p>
+            <h3 className="text-base sm:text-lg font-semibold truncate leading-snug text-(--np-title)">
+              {data.name}
+            </h3>
           </div>
-        </div>
-      </button>
 
+          {hasDuration && data.duration ? (
+            <TrackProgress
+              key={progressKey}
+              duration={data.duration}
+              startedAt={data.startedAt}
+              serverTime={data.serverTime}
+              fetchedAt={data.fetchedAt}
+            />
+          ) : (
+            <p className="text-[11px] font-mono text-(--np-muted)">
+              Playing on {data.platform || 'Koito'}
+            </p>
+          )}
+        </div>
+      </div>
+    </button>
+  );
+}
+
+export const NowPlaying = memo(function NowPlaying() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  // The clicked track, so the open dialog outlives the end of playback
+  const [selected, setSelected] = useState<PlayableMedia | null>(null);
+
+  const openLinks = (track: PlayableMedia) => {
+    setSelected(track);
+    dialogRef.current?.showModal();
+  };
+
+  return (
+    <>
+      <MusicCard onOpen={openLinks} />
       <MusicLinksDialog
         dialogRef={dialogRef}
-        trackName={data.name || ''}
-        artists={data.artists}
-        coverUrl={albumImageUrl}
-        koitoUrl={data.url}
+        trackName={selected?.name ?? ''}
+        artists={selected?.artists}
+        coverUrl={selected?.albumImageUrl}
+        koitoUrl={selected?.url}
       />
     </>
   );

@@ -11,8 +11,8 @@ export const metadata = pageMetadata({
 
 export default function ExperiencePage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 pt-24 sm:pt-28 pb-28 sm:pb-16 space-y-12">
-      <InitialFadeIn delay={40}>
+    <main className="max-w-2xl mx-auto px-4 pt-6 sm:pt-24 pb-28 sm:pb-16 space-y-4">
+      <InitialFadeIn delay={40} className="space-y-4">
         <Experience />
       </InitialFadeIn>
       <InitialFadeIn delay={120}>

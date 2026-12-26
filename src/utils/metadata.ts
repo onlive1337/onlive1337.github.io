@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
 
+export const SOCIAL_IMAGE = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'onswix — Bobur Xamidov',
+};
+
 interface PageMetadataOptions {
   title: string;
   description: string;
@@ -21,13 +28,13 @@ export function pageMetadata({ title, description, path }: PageMetadataOptions):
       siteName: 'onswix',
       title: socialTitle,
       description,
-      images: [{ url: '/favicon.png', width: 512, height: 512, alt: 'onswix' }],
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: socialTitle,
       description,
-      images: ['/favicon.png'],
+      images: [SOCIAL_IMAGE],
     },
   };
 }

@@ -2,6 +2,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check, Copy, Music, X } from "lucide-react";
+import { AmbientImage } from "@/components/ui/AmbientImage";
 
 interface MusicLinksDialogProps {
   dialogRef: React.RefObject<HTMLDialogElement | null>;
@@ -251,13 +252,15 @@ export function MusicLinksDialog({
       ref={dialogRef}
       aria-labelledby={headingId}
       {...({ closedby: "any" } as Record<string, string>)}
-      className="app-dialog m-auto w-[min(calc(100vw-2rem),25rem)] max-h-[85dvh] rounded-2xl bg-surface text-fg p-5 shadow-2xl border border-border outline-none"
+      className="app-dialog ambient-card isolate m-auto w-[min(calc(100vw-2rem),25rem)] max-h-[85dvh] overflow-hidden rounded-2xl text-fg shadow-2xl border outline-none"
     >
-      <div className="flex flex-col gap-4">
+      {coverUrl && <AmbientImage key={coverUrl} src={coverUrl} />}
+
+      <div className="flex max-h-[85dvh] flex-col gap-4 overflow-y-auto overscroll-contain p-5">
         {/* Header */}
         <div className="flex items-center gap-3.5">
           {hasValidCover && coverUrl ? (
-            <div className="relative h-12 w-12 shrink-0 rounded-xl overflow-hidden border border-border">
+            <div className="relative h-14 w-14 shrink-0 rounded-lg overflow-hidden shadow-[0_1px_4px_rgb(0_0_0/0.25)]">
               <Image
                 src={coverUrl}
                 alt={trackName || "Album art"}
@@ -265,25 +268,25 @@ export function MusicLinksDialog({
                 height={128}
                 onError={() => setFailedCoverUrl(coverUrl)}
                 className="object-cover w-full h-full"
-                sizes="48px"
+                sizes="56px"
                 quality={80}
               />
             </div>
           ) : (
-            <div className="h-12 w-12 shrink-0 rounded-xl bg-surface-subtle border border-border flex items-center justify-center">
+            <div className="h-14 w-14 shrink-0 rounded-lg bg-(--np-tile) border border-(--np-tile-border) flex items-center justify-center">
               <Music className="h-5 w-5 text-fg-muted" />
             </div>
           )}
 
           <div className="min-w-0 flex-1">
-            <h1
+            <h2
               id={headingId}
-              className="text-base font-bold tracking-tight text-fg truncate"
+              className="text-base font-semibold text-(--np-title) truncate"
             >
               {trackName}
-            </h1>
+            </h2>
             {artists && (
-              <p className="text-xs font-medium text-fg-muted truncate">
+              <p className="text-sm text-(--np-muted) truncate">
                 {artists}
               </p>
             )}
@@ -294,7 +297,7 @@ export function MusicLinksDialog({
             autoFocus
             onClick={handleClose}
             aria-label="Close"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-subtle hover:bg-surface-elevated border border-border text-fg-muted hover:text-fg transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--np-tile) hover:bg-(--np-tile-hover) border border-(--np-tile-border) text-(--np-muted) hover:text-(--np-title) transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
           >
             <X className="w-4 h-4" />
           </button>
@@ -311,20 +314,20 @@ export function MusicLinksDialog({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleClose}
-                className="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-subtle hover:bg-surface-elevated border border-border/60 transition-colors select-none"
+                className="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-(--np-tile) hover:bg-(--np-tile-hover) border border-(--np-tile-border) transition-colors select-none"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface border border-border text-fg">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--np-tile) border border-(--np-tile-border) text-(--np-title)">
                   <Icon />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-fg truncate">
+                  <p className="text-sm font-semibold text-(--np-title) truncate">
                     {platform.name}
                   </p>
-                  <p className="text-[11px] text-fg-muted truncate">
+                  <p className="text-[11px] text-(--np-muted) truncate">
                     {platform.subtitle}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 shrink-0 text-fg-muted group-hover:text-fg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
+                <ArrowUpRight className="w-4 h-4 shrink-0 text-(--np-muted) group-hover:text-(--np-title) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
               </a>
             );
           })}

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="max-w-2xl mx-auto px-4 pt-24 sm:pt-28 pb-28 sm:pb-16 space-y-6">
+    <main className="max-w-2xl mx-auto px-4 pt-6 sm:pt-24 pb-28 sm:pb-16 space-y-6">
       <Hero />
 
       <InitialFadeIn delay={140}>

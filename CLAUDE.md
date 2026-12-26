@@ -22,17 +22,19 @@ Because the site is a static export, **all real-time data (Koito music, Steam, D
 ### Routing & Layout
 
 - `src/app/layout.tsx` renders `ThemeProvider`, dot-grid `Background`, and persistent `Navigation` (`/` · `/experience` · `/portfolio` · `/resume`).
-- `/` (`src/app/page.tsx`) is a compact single-column page featuring the `onswix` Dev / System Status Card (`Hero`) plus stacked `NowPlaying` (Koito) and `Gaming` (Steam) cards tinted dynamically from their artwork.
+- `/` (`src/app/page.tsx`) is a compact single-column page featuring the `onswix` Dev / System Status Card (`Hero`) plus stacked `NowPlaying` (Koito) and `Gaming` (Steam) cards tinted from their artwork.
 - `/experience` (`src/app/experience/page.tsx`) renders `Experience` and `Technologies`.
 - `/portfolio` (`src/app/portfolio/page.tsx`) renders pinned GitHub repos from `GET /api/github`.
 - `/resume` (`src/app/resume/page.tsx` → `src/components/Resume.tsx`) renders a printable A4 resume using native `@media print` + `window.print()`, sharing data from `src/data/profile.ts`.
+
+Inner pages share the home page's compact look: `max-w-2xl` width and the status-bar `Panel` (`src/components/ui/Panel.tsx`) with hairline-divided rows. The resume is compact on screen and switches to the A4 sheet only via `print:` variants; phone-only rules use the custom `narrow:` variant, which never matches print.
 
 ### Theming (Monochrome Light / Dark)
 
 The site uses a pure monochrome design system (no Material You 3 Expressive / `@material/web`):
 - `src/app/globals.css` uses Tailwind v4 (`@import "tailwindcss"` + `@theme`) with semantic monochrome tokens (`bg`, `surface`, `surface-subtle`, `surface-elevated`, `border`, `border-strong`, `fg`, `fg-muted`, `fg-subtle`, `accent`, `accent-fg`) powered by `color-scheme` and `light-dark()` with `prefers-color-scheme` and `.light`/`.dark` fallbacks.
 - `ThemeProvider.tsx` wraps `next-themes` (`defaultTheme="system"`, `enableSystem={true}`); `ThemeToggle.tsx` follows the 2-state system-aware toggle pattern with circular View Transitions.
-- Only `NowPlaying` and `Gaming` dynamically extract subtle gradients from album/game artwork via `src/utils/album-theme.ts` (`@material/material-color-utilities`).
+- `NowPlaying` and `Gaming` use their blurred artwork as the card background under a theme scrim (`.ambient-card` in `globals.css`, `AmbientImage`); without artwork they fall back to `IdleCard`.
 
 ### Conventions
 

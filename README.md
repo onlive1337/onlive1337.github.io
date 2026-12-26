@@ -15,7 +15,7 @@ Minimalist monochrome personal portfolio built with Next.js 16 (`output: 'export
 ## 🛠️ Tech Stack
 
 - **Framework:** Next.js 16 (`next.config.ts` with `output: 'export'`, `typedRoutes: true`, `reactCompiler: true`), React 19, TypeScript
-- **Styling & Motion:** Tailwind CSS v4, `@material/material-color-utilities` (cover tint extraction only), Framer Motion
+- **Styling & Motion:** Tailwind CSS v4, Framer Motion
 - **Data Fetching:** SWR polling `https://api.onswix.me/api` via `src/utils/api.ts`
 
 ## 🚀 Local Development

@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { Background } from "@/components/Background"
 import { Navigation } from "@/components/layout/Navigation"
+import { SOCIAL_IMAGE } from "@/utils/metadata"
 import "./globals.css"
 import React from "react";
 
@@ -29,20 +30,13 @@ export const metadata: Metadata = {
     siteName: 'onswix',
     title: "onswix — Bobur Xamidov",
     description: "Bobur Xamidov (onswix) — Full Stack Developer & Tech Support Engineer from Tashkent.",
-    images: [
-      {
-        url: '/favicon.png',
-        width: 512,
-        height: 512,
-        alt: 'onswix',
-      },
-    ],
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: "onswix — Bobur Xamidov",
     description: "Bobur Xamidov (onswix) — Full Stack Developer & Tech Support Engineer from Tashkent.",
-    images: ['/favicon.png'],
+    images: [SOCIAL_IMAGE],
   },
   icons: {
     icon: '/favicon.png',
@@ -55,8 +49,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

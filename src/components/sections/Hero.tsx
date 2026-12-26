@@ -21,11 +21,14 @@ import Steam from '@/components/icons/Steam'
 import Discord from '@/components/icons/Discord'
 import type { DiscordData } from '@/types'
 
+type PresenceStatus = DiscordData['status'] | 'unknown';
+
 const statusDotColors = {
   online: 'bg-emerald-500',
   idle: 'bg-amber-500',
   dnd: 'bg-rose-500',
   offline: 'bg-zinc-400 dark:bg-zinc-500',
+  unknown: 'bg-zinc-400 dark:bg-zinc-500',
 } as const;
 
 const statusLabels = {
@@ -33,6 +36,7 @@ const statusLabels = {
   idle: 'idle',
   dnd: 'dnd',
   offline: 'offline',
+  unknown: 'unknown',
 } as const;
 
 const socialLinks = [
@@ -95,7 +99,7 @@ function StatusDot({
   status,
   className = 'h-1.5 w-1.5',
 }: {
-  status: DiscordData['status'];
+  status: PresenceStatus;
   className?: string;
 }) {
   const isOnline = status === 'online';
@@ -171,7 +175,7 @@ export function Hero() {
     revalidateOnFocus: false,
   });
 
-  const status: DiscordData['status'] = isLoading ? 'offline' : (data?.status ?? 'offline');
+  const status: PresenceStatus = isLoading ? 'offline' : (data?.status ?? 'unknown');
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;

@@ -23,9 +23,6 @@ export const metadata: Metadata = {
     template: "%s | onswix",
   },
   description: "Bobur Xamidov (onswix) — Full Stack Developer & Tech Support Engineer from Tashkent.",
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     url: 'https://onswix.me',

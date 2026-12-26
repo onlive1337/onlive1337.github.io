@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import { Hero } from '@/components/sections/Hero';
 import { NowPlaying } from '@/components/sections/NowPlaying';
 import { Gaming } from '@/components/sections/Gaming';
 import { InitialFadeIn } from '@/utils/Animations';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function Home() {
   return (

@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
 import { Portfolio } from '@/components/sections/Portfolio';
 import { InitialFadeIn } from '@/utils/Animations';
+import { pageMetadata } from '@/utils/metadata';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Portfolio',
   description: 'Pinned GitHub repositories and open-source work by Bobur Xamidov (onswix).',
-};
+  path: '/portfolio',
+});
 
 export default function PortfolioPage() {
   return (

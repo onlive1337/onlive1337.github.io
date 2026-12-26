@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
 import { Experience } from '@/components/sections/Experience';
 import { Technologies } from '@/components/sections/Technologies';
 import { InitialFadeIn } from '@/utils/Animations';
+import { pageMetadata } from '@/utils/metadata';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Experience',
   description: 'Work experience, education, and tech stack of Bobur Xamidov (onswix).',
-};
+  path: '/experience',
+});
 
 export default function ExperiencePage() {
   return (
